@@ -27,4 +27,33 @@
     } catch {}
     themeLabel();
   });
+
+  const solidControl = document.querySelector<HTMLButtonElement>(
+    "[data-first-signal-solid]",
+  );
+  if (solidControl) {
+    const storageKey = "hello:first-signal-solid";
+    const setSolid = (solid: boolean) => {
+      document.documentElement.toggleAttribute(
+        "data-first-signal-solid",
+        solid,
+      );
+      solidControl.setAttribute("aria-pressed", String(solid));
+    };
+    try {
+      setSolid(localStorage.getItem(storageKey) === "true");
+    } catch {
+      setSolid(false);
+    }
+    solidControl.hidden = false;
+    solidControl.addEventListener("click", () => {
+      const solid = solidControl.getAttribute("aria-pressed") !== "true";
+      setSolid(solid);
+      try {
+        localStorage.setItem(storageKey, String(solid));
+      } catch {
+        // Keep the selected appearance on this page.
+      }
+    });
+  }
 })();
