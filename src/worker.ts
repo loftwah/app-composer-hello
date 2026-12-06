@@ -101,14 +101,14 @@ const renderFirstSignal = (commit: string, title: string) => `
       <h2 id="first-signal-heading">Try the First signal starter.</h2>
       <button type="button" class="secondary" data-first-signal-solid aria-pressed="false" hidden>Solid</button>
     </div>
-    <p>Download the spec, then choose <strong>Import a saved spec</strong> in Init. Change the title to set your own greeting.</p>
+    <p>Change the title to set your own greeting.</p>
     <div class="first-signal-pair">
       <div class="first-signal-card">
         <h3>Editable draft</h3>
         <p>The spec carries the greeting, introduction and appearance for your app.</p>
         <div class="first-signal-actions">
-          <a class="button" href="/examples/first-signal-v1.json" download>Download First signal spec</a>
-          <a href="https://composer.loftwah.com/init">Open Init</a>
+          <a class="button" href="https://composer.loftwah.com/init?start=first-signal#starting-point">Edit First signal in Init</a>
+          <a href="/examples/first-signal-v1.json" download>Download First signal spec</a>
         </div>
       </div>
       <div class="first-signal-card">
