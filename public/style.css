@@ -230,3 +230,42 @@ button {
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
+
+.first-signal {
+  border-top: 1px solid var(--border);
+  padding: 32px 0;
+}
+.first-signal h2, .first-signal-card h3 {
+  font-family: Space, system-ui, sans-serif;
+  line-height: 1.25;
+  margin: 0 0 8px;
+}
+.first-signal-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.first-signal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+.first-signal-card p {
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+.first-signal-card a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: 14px;
+}
+@media (max-width: 640px) {
+  .first-signal-pair {
+    grid-template-columns: 1fr;
+  }
+  .first-signal-card .button {
+    margin-bottom: 8px;
+  }
+}
