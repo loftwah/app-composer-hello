@@ -17,12 +17,12 @@
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #faf9f7;
+  --bg: #fff;
   --fg: #22252b;
   --muted: #5c616a;
-  --surface: #efeeea;
+  --surface: #f2f2f2;
   --field: #fff;
-  --border: #d3d1cc;
+  --border: #d4d4d4;
   --control: #747983;
   --accent: var(--composer-accent);
 }
@@ -64,7 +64,7 @@ header {
   gap: 12px;
 }
 .brand img {
-  background: #faf9f7;
+  background: #fff;
   border-radius: 6px;
 }
 .brand small {
