@@ -379,3 +379,74 @@ button {
   :root:not([data-first-signal-solid]) .hello img { border-radius: 18px; box-shadow: var(--float); }
   :root:not([data-first-signal-solid]) .first-signal-card { border-radius: 18px; }
 }
+
+@media screen {
+  main:has(.hello) { padding-top: 18px; }
+  :root:not([data-first-signal-solid]) .hello { grid-template-columns: minmax(0,1fr) minmax(230px,32%); gap: 32px; padding: clamp(20px,3vw,38px); }
+  .hello h1 { margin: 0 0 12px; line-height: 1; font-size: clamp(2.6rem,5.1vw,4.6rem); overflow-wrap: anywhere; max-width: none; }
+  .hello .lede { margin: 0; line-height: 1.4; }
+  .hello .note { margin: 0; }
+  .hello .steps { margin-top: 18px; line-height: 1.42; max-width: 70ch; }
+  .hello figcaption { margin-top: 20px; }
+  .first-signal { padding-top: 18px; }
+  .first-signal .first-signal-card { border-radius: 20px; min-width: 0; }
+  .first-signal > p { margin: 4px 0 16px; }
+  @media (max-width: 820px) {
+    :root:not([data-first-signal-solid]) .hello { grid-template-columns: minmax(0,1fr) 28%; gap: 12px; }
+    :root:not([data-first-signal-solid]) .hello > div, :root:not([data-first-signal-solid]) .hello figure { display: contents; }
+    :root:not([data-first-signal-solid]) .hello h1 { grid-area: 1/1; font-size: clamp(28px,8.4vw,46px); margin: 0; }
+    :root:not([data-first-signal-solid]) .hello img { grid-area: 1/2; border-radius: 13px; }
+    :root:not([data-first-signal-solid]) .hello :is(p,a.button,ol,figcaption) { grid-column: 1/-1; margin: 0; }
+    :root:not([data-first-signal-solid]) .hello .lede { font-size: 17px; }
+    :root:not([data-first-signal-solid]) .hello .button { text-align: center; }
+    :root:not([data-first-signal-solid]) .hello .steps { font-size: 15px; gap: 7px; }
+    .first-signal .first-signal-card { padding: 15px; }
+    .first-signal .first-signal-card a { margin-right: 0; }
+    header.app-header { flex-wrap: nowrap; gap: 6px; padding-inline: 12px; }
+    header.app-header .brand { min-width: 0; font-size: 17px; gap: 7px; }
+    header.app-header .app-tools { flex-shrink: 0; }
+  }
+}
+
+@media screen and (forced-colors: none) and (prefers-contrast: no-preference) and (prefers-reduced-transparency: no-preference) {
+  :root:not([data-first-signal-solid]) {
+    --prism: linear-gradient(102deg, #25fff6, #5a8fff 28%, #f86cff 54%, #ff6e21 81%, #fff1bd);
+    --ribbon: radial-gradient(ellipse 94% 84% at 83% 110%, transparent 75%, #6175ff33 87%, #ff9dda88 88%, transparent 88.6%),
+      radial-gradient(ellipse 79% 108% at -25% -55%, transparent 78%, #21ffe43d 92%, #adfffb88 92.6%, transparent 93%);
+  }
+  :root:not([data-first-signal-solid]) body {
+    background-image: var(--veil), var(--ribbon), var(--sky);
+    background-size: 100% clamp(58rem, 110vh, 100rem);
+    background-repeat: repeat-y;
+  }
+  :root:not([data-first-signal-solid]) :is(.hello) {
+    isolation: isolate;
+    position: relative;
+    background-image: var(--refraction);
+    box-shadow: var(--rim), var(--float), inset 0 0 35px #6175ff33;
+  }
+  :root:not([data-first-signal-solid]) :is(.hello)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: var(--prism) 0 0 / 190% 100%;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  :root:not([data-first-signal-solid]) :is(.hello img) { box-shadow: 0 0 0 2px #ffffff96, -6px 7px 0 #05eff2, 7px 10px 0 #ff6e21, 0 22px 34px -8px var(--drop); }
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-first-signal-solid]) :is(.hello)::before { animation: spectral-edge 2.4s cubic-bezier(.16,.82,.26,1) both; }
+    :root:not([data-first-signal-solid]) :is(.hello img) {
+      transition: transform .5s cubic-bezier(.16,.85,.25,1.1), box-shadow .4s;
+    }
+    @media (hover:hover) {
+      :root:not([data-first-signal-solid]) :is(.hello):is(:hover,:focus-within) :is(.hello img) {
+        transform: perspective(55rem) translateY(-5px) rotateY(-6deg) rotateZ(-1.5deg);
+        box-shadow: 0 0 0 2px #ffffffb3, -12px 12px 0 #00f5fd, 9px 15px 0 #ff6e21, 0 24px 38px -6px var(--drop);
+      }
+    }
+  }
+  @keyframes spectral-edge { from { background-position: 0 0; } to { background-position: 100% 0; } }
+}
