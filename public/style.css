@@ -318,7 +318,7 @@ button {
   }
 }
 
-@media screen and (forced-colors: none) and (prefers-contrast: no-preference) and (prefers-reduced-transparency: no-preference) {
+@media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
   :root:not([data-first-signal-solid]) {
     --sky-base: #0d1421;
     --wash: #1a3154;
