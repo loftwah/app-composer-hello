@@ -103,7 +103,8 @@ const renderFirstSignal = (commit: string, title: string) => `
     </div>
     <section class="try-hello" aria-label="Preview your greeting" hidden>
       <div class="hello-controls">
-        <label>Greeting<input maxlength="80" id="hello-greeting" data-greeting value="${esc(title)}" autocomplete="off" /></label>
+        <small id="hello-devices">Try a greeting on desktop or phone. To switch devices, download <code>config.json</code> and open the file there.</small>
+        <label>Greeting<input maxlength="80" aria-describedby="hello-devices" id="hello-greeting" data-greeting value="${esc(title)}" autocomplete="off" /></label>
         <label>Introduction<textarea rows="3" maxlength="240" data-intro autocomplete="off">${esc(config.intro)}</textarea></label>
         <label>Starting theme<select data-appearance>
           <option value="daylight">Daylight</option>
