@@ -182,3 +182,54 @@
   editor.hidden = false;
   link.hidden = false;
 })();
+
+// Compare only the serving page. A draft is never sent to the Worker.
+(() => {
+  const button =
+    document.querySelector<HTMLButtonElement>("[data-check-build]");
+  const result = document.querySelector<HTMLElement>("[data-build-result]");
+  const revision = document.querySelector("[data-page-commit]")?.textContent;
+  const title = document.querySelector("h1")?.textContent;
+  if (!button || !result || !revision || title == null) return;
+  button.hidden = false;
+  button.addEventListener("click", async () => {
+    if (button.hasAttribute("aria-busy")) return;
+    button.setAttribute("aria-busy", "true");
+    button.setAttribute("aria-disabled", "true");
+    result.textContent = `Checking ${location.host}…`;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch("/build.json", {
+        cache: "no-store",
+        redirect: "error",
+        signal: controller.signal,
+      });
+      if (!response.ok) throw Error();
+      const data = await response.json();
+      if (
+        data?.app !== "hello" ||
+        typeof data.title !== "string" ||
+        typeof data.commit !== "string" ||
+        (data.commit !== "development" && !/^[0-9a-f]{40}$/.test(data.commit))
+      )
+        throw Error();
+      if (data.commit !== revision || data.title !== title) {
+        result.textContent = `The build at ${location.host} differs from this page. Save your draft before reloading.`;
+      } else {
+        result.textContent =
+          revision === "development"
+            ? `The greeting matches the development build at ${location.host}. No release commit to verify.`
+            : `The greeting and full commit match the build at ${location.host}.`;
+      }
+      button.textContent = "Check again";
+    } catch {
+      result.textContent = `Couldn’t read the build at ${location.host}. Check your connection and try again. Your draft is unchanged.`;
+      button.textContent = "Retry build check";
+    } finally {
+      clearTimeout(timer);
+      button.removeAttribute("aria-busy");
+      button.removeAttribute("aria-disabled");
+    }
+  });
+})();

@@ -278,7 +278,7 @@ button {
 .first-signal-build code{font-size:.875rem;white-space:normal}
 @supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))){
   @media(prefers-reduced-transparency:no-preference) and (prefers-contrast:no-preference) and (forced-colors:none){
-    :root:not([data-first-signal-solid]) .first-signal-actions{
+    :root:not([data-first-signal-solid]) :is(.first-signal-actions, .hello-save, .app-header .app-tools){
       background:color-mix(in srgb,var(--surface) 92%,transparent);
       -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)
     }
@@ -292,7 +292,7 @@ button {
 
 @media screen {
   main:has(.hello) { padding-top: 18px; }
-  :root:not([data-first-signal-solid]) .hello { grid-template-columns: minmax(0,1fr) minmax(230px,32%); gap: 32px; padding: clamp(20px,3vw,38px); }
+  :root .hello { grid-template-columns: minmax(0,1fr) minmax(230px,32%); gap: 32px; padding: clamp(20px,3vw,38px); }
   .hello h1 { margin: 0 0 12px; line-height: 1; font-size: clamp(2.6rem,5.1vw,4.6rem); overflow-wrap: anywhere; max-width: none; }
   .hello .lede { margin: 0; line-height: 1.4; }
   .hello .note { margin: 0; }
@@ -302,14 +302,14 @@ button {
   .first-signal .first-signal-card { border-radius: 20px; min-width: 0; }
   .first-signal > p { margin: 4px 0 16px; }
   @media (max-width: 820px) {
-    :root:not([data-first-signal-solid]) .hello { grid-template-columns: minmax(0,1fr) 28%; gap: 12px; }
-    :root:not([data-first-signal-solid]) .hello > div, :root:not([data-first-signal-solid]) .hello figure { display: contents; }
-    :root:not([data-first-signal-solid]) .hello h1 { grid-area: 1/1; font-size: clamp(28px,8.4vw,46px); margin: 0; }
-    :root:not([data-first-signal-solid]) .hello img { grid-area: 1/2; border-radius: 13px; }
-    :root:not([data-first-signal-solid]) .hello :is(p,a.button,ol,figcaption) { grid-column: 1/-1; margin: 0; }
-    :root:not([data-first-signal-solid]) .hello .lede { font-size: 17px; }
-    :root:not([data-first-signal-solid]) .hello .button { text-align: center; }
-    :root:not([data-first-signal-solid]) .hello .steps { font-size: 15px; gap: 7px; }
+    :root .hello { grid-template-columns: minmax(0,1fr) 28%; gap: 12px; }
+    :root .hello > div, :root .hello figure { display: contents; }
+    :root .hello h1 { grid-area: 1/1; font-size: clamp(28px,8.4vw,46px); margin: 0; }
+    :root .hello img { grid-area: 1/2; border-radius: 13px; }
+    :root .hello :is(p,a.button,ol,figcaption) { grid-column: 1/-1; margin: 0; }
+    :root .hello .lede { font-size: 17px; }
+    :root .hello .button { text-align: center; }
+    :root .hello .steps { font-size: 15px; gap: 7px; }
     .first-signal .first-signal-card { padding: 15px; }
     .first-signal .first-signal-card a { margin-right: 0; }
     header.app-header { flex-wrap: nowrap; gap: 6px; padding-inline: 12px; }
@@ -319,7 +319,7 @@ button {
 }
 
 @media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
-  :root:not([data-first-signal-solid]) {
+  :root {
     --sky-base: #0d1421;
     --wash: #1a3154;
     --highlight: #a2ccff;
@@ -332,7 +332,7 @@ button {
       --panel: white;
       --float: 0 16px 38px -18px #19274238;
     }
-    body {
+    &:not([data-first-signal-solid]) body {
       background-color: var(--sky-base);
       background-image:
         linear-gradient(transparent 40%, var(--sky-base) 99%),
@@ -403,3 +403,32 @@ button {
 .hello-examples img {border-radius:8px;object-fit:cover}
 .hello-controls input[type=file] {font-size:14px}
 .hello-preview p {white-space:pre-line}
+
+
+/* Keep the action groups in place when switching to Solid. */
+.hello-save, .app-header .app-tools {
+  padding: 6px;
+  border-radius: 15px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.hello-save { width: fit-content; max-width: 100%; }
+.hello-save .button { margin: 0; }
+.hello-save button, #build-proof, .hello .lede { overflow-wrap: anywhere; }
+#build-proof .button { display: block; max-width: 100%; }
+#build-proof [role=status] { color: var(--fg); }
+#build-proof [aria-busy=true] { cursor: progress; }
+.hello .try-link, .hello .steps a, .first-signal a:not(.button) {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.first-signal-heading button {
+  padding: 8px 14px;
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid var(--control);
+}
+@media (max-width: 350px) {
+  header.app-header { flex-wrap: wrap; }
+  .hello .button, .first-signal .button { padding-inline: 10px; overflow-wrap: anywhere; }
+}
