@@ -1,6 +1,8 @@
 import {verifySharing} from './scripts/verify-sharing.mjs';
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { lstatSync, readFileSync, realpathSync } from "node:fs";
+import {resolve} from "node:path";
 import {CANONICAL_REPOSITORY,expectedTarget,isCanonicalProduction,verifyTarget,verifyIdentity} from './release-target.mjs';
 // Refuse missing/malformed intent before Git, configuration parsing or provider calls.
 const target=expectedTarget(process.env);
@@ -32,10 +34,24 @@ if (
   throw new Error("Invalid reference configuration");
 const upstream=execFileSync('gh',['api','repos/'+target.repository+'/commits/main','--jq','.sha'],{encoding:'utf8',timeout:20000,stdio:['ignore','pipe','pipe']}).trim();
 if(upstream!==sha)throw new Error('The selected GitHub main source differs from the reviewed local source.');
+// A clean index can hide modified sources marked assume-unchanged or skip-worktree.
+const tree = git(["ls-tree", "-r", "-z", sha]).split("\0").filter(Boolean);
+const objectFormat = git(["rev-parse", "--show-object-format"]);
+const root = realpathSync(".");
+function matchesTree(entry) {
+  const match = /^(100644|100755) blob ([a-f0-9]+)\t([\s\S]+)$/.exec(entry);
+  if (!match) return false;
+  const path = resolve(root, match[3]);
+  const stat = lstatSync(path);
+  if (!stat.isFile() || realpathSync(path) !== path ||
+      Boolean(stat.mode & 0o111) !== (match[1] === "100755")) return false;
+  const bytes = readFileSync(path);
+  return createHash(objectFormat).update(`blob ${bytes.length}\0`).update(bytes).digest("hex") === match[2];
+}
 // Recheck after provider/build IO, including bytes Git may consider assume-unchanged.
 const unchanged=()=>{
   verifyTarget(deployment,target,git(['remote','get-url','origin']));
-  if(git(['status','--porcelain'])||git(['rev-parse','HEAD'])!==sha||git(['branch','--show-current'])!=='main'||git(['rev-parse','origin/main'])!==sha||readFileSync('wrangler.jsonc','utf8')!==originalDeployment||readFileSync('config.json','utf8')!==originalConfig)throw new Error('The reviewed workspace changed during release verification.');
+  if(git(['status','--porcelain'])||git(['rev-parse','HEAD'])!==sha||git(['branch','--show-current'])!=='main'||git(['rev-parse','origin/main'])!==sha||readFileSync('wrangler.jsonc','utf8')!==originalDeployment||readFileSync('config.json','utf8')!==originalConfig||!tree.every(matchesTree))throw new Error('The reviewed workspace changed during release verification.');
 };
 unchanged();
 

@@ -43,7 +43,8 @@ test('the selected pinned Wrangler parser yields a matching root release target'
  assert.equal(verifyTarget(actual,selected,'https://github.com/loftwah/app-composer-hello.git'),selected);
 });
 
-test('a target edit hidden from Git during the dry-run cannot reach actual deployment',()=>{
+for(const [file,flag] of [['wrangler.jsonc','--assume-unchanged'],['worker.ts','--skip-worktree'],['public/example.json','--assume-unchanged']])
+test(`a hidden ${file} edit during dry-run cannot reach actual deployment`,()=>{
  const fixture=mkdtempSync(join(tmpdir(),'hello-release-race-')),workspace=join(fixture,'workspace'),bin=join(fixture,'bin'),marker=join(fixture,'deployed');
  mkdirSync(workspace);mkdirSync(bin);
  const git=args=>execFileSync('git',args,{cwd:workspace,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
@@ -54,6 +55,9 @@ test('a target edit hidden from Git during the dry-run cannot reach actual deplo
   writeFileSync(join(workspace,'.gitignore'),'node_modules/\n');
   writeFileSync(join(workspace,'wrangler.jsonc'),JSON.stringify(config));
   writeFileSync(join(workspace,'config.json'),JSON.stringify({title:'Fictional welcome',intro:'Fictional fixture',theme:'daylight'}));
+  mkdirSync(join(workspace,'public'));
+  writeFileSync(join(workspace,'worker.ts'),'// fixture');
+  writeFileSync(join(workspace,'public/example.json'),'{}');
   git(['init','-b','main']);git(['remote','add','origin','https://github.com/fictional/hello.git']);git(['add','.']);git(['-c','user.name=Fictional fixture','-c','user.email=fixture@example.test','commit','-m','Fictional fixture']);
   const sha=git(['rev-parse','HEAD']);git(['update-ref','refs/remotes/origin/main',sha]);
   mkdirSync(join(workspace,'node_modules/wrangler'),{recursive:true});
@@ -61,9 +65,9 @@ test('a target edit hidden from Git during the dry-run cannot reach actual deplo
   writeFileSync(join(workspace,'node_modules/wrangler/index.mjs'),'import {readFileSync} from "node:fs";export const unstable_readConfig=()=>JSON.parse(readFileSync("wrangler.jsonc"));');
   writeFileSync(join(bin,'gh'),'#!/bin/sh\nprintf "%s\\n" "'+sha+'"\n',{mode:0o755});
   // The real deploy script/Git execute; only provider, build and deploy IO are fixtures.
-  writeFileSync(join(bin,'pnpm'),'#!/bin/sh\nif [ "$1" = test ] || [ "$1" = check ]; then exit 0; fi\ncase "$*" in *--dry-run*) git update-index --assume-unchanged wrangler.jsonc; printf " " >> wrangler.jsonc; exit 0;; esac\nprintf "unexpected deployment" > "$RELEASE_TEST_MARKER"\n',{mode:0o755});
+  writeFileSync(join(bin,'pnpm'),'#!/bin/sh\nif [ "$1" = test ] || [ "$1" = check ]; then exit 0; fi\ncase "$*" in *--dry-run*) git update-index '+flag+' '+file+'; printf " " >> '+file+'; exit 0;; esac\nprintf "unexpected deployment" > "$RELEASE_TEST_MARKER"\n',{mode:0o755});
   assert.throws(()=>execFileSync(process.execPath,['deploy.mjs'],{cwd:workspace,env:{...env,PATH:bin+':'+process.env.PATH,HOME:fixture,RELEASE_TEST_MARKER:marker},encoding:'utf8',stdio:['ignore','pipe','pipe']}),error=>error.status===1&&String(error.stderr).includes('workspace changed'));
   assert.equal(git(['status','--porcelain']),'');assert.equal(existsSync(marker),false);
-  assert.equal(readFileSync(join(workspace,'wrangler.jsonc'),'utf8').endsWith(' '),true);
+  assert.equal(readFileSync(join(workspace,file),'utf8').endsWith(' '),true);
  }finally{rmSync(fixture,{recursive:true});}
 });
