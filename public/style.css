@@ -394,3 +394,4 @@ button {
 .hello-save button {font:inherit; border-radius:12px; padding:9px 12px; border:1px solid var(--control); cursor:pointer}
 .hello-save button.secondary {background:var(--field); color:var(--fg)}
 .hello-save button:disabled {opacity:.65; cursor:default}
+.hello-controls select {height:48px} .hello-save {align-items:center}
