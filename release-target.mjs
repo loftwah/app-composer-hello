@@ -7,6 +7,8 @@ export function expectedTarget(env) {
   if(typeof target.repository!=='string'||!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(target.repository)||typeof target.account!=='string'||!/^[a-f0-9]{32}$/.test(target.account)||typeof target.worker!=='string'||!/^[a-z][a-z0-9-]{0,62}$/.test(target.worker))throw new Error('Select HELLO_REPOSITORY, HELLO_ACCOUNT_ID, HELLO_WORKER and HELLO_ORIGIN explicitly before release.');
   let url;try{url=new URL(target.origin);}catch{throw new Error('Select an exact credential-free HTTPS origin.');}
   if(url.protocol!=='https:'||url.username||url.password||url.port||url.origin!==target.origin)throw new Error('Select an exact credential-free HTTPS origin.');
+  if(!isCanonicalProduction(target.repository) && (target.account==='1003dc1d93af0ebea56b2f1252f89627'||url.hostname==='ready.loftwah.com'||url.hostname==='composer-hello.loftwah.workers.dev'))
+    throw new Error('Choose your own account and hostname for this fork.');
   if(env.CLOUDFLARE_ACCOUNT_ID&&env.CLOUDFLARE_ACCOUNT_ID!==target.account)throw new Error('The process selects another Cloudflare account.');
   return target;
 }

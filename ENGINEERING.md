@@ -2,16 +2,18 @@
 
 Reviewed 25 October 2026 for the #316/#321 toolchain update. This is the first #175 type-coverage slice, using Node 22, pinned pnpm 12.8.1, TypeScript 6.0.3, Wrangler 4.152.0 and Prettier 3.9.10. Node/pnpm run local tools; Cloudflare Workers execute the deployed application. Bun is not part of this tested command contract. Use `pnpm install --frozen-lockfile`; the existing reviewed esbuild/workerd native-build policy stays in `pnpm-workspace.yaml`.
 
+The `cloudflare` package runs cf 1.1.0 with Wrangler 4.164.0 as its bundler. Keeping it separate avoids auto-detecting Hugo from the starter configuration. The root Wrangler 4.158.0 remains pinned for Get Ready. Both paths read the same strict JSON target inventory. Run `pnpm generate-types` to check the cf bindings against the Worker.
+
 | Command | Verifies or does |
 | --- | --- |
-| `pnpm dev` | Strictly checks/emits local source, then starts Wrangler with an explicit development build identity. |
+| `pnpm dev` | Strictly checks/emits local source, then starts `cf dev` with an explicit development build identity. |
 | `pnpm source:write` | Strictly checks Worker/browser source and emits committed readable distributions in memory. |
 | `pnpm check:types` | Checks configuration-derived bindings and both strict compiler environments, then rejects stale generated files. |
 | `pnpm lint` | TypeScript semantic unused-local/parameter checks over maintained Worker/browser source. This initial scoped lint is not an ESLint claim. |
 | `pnpm format:check` / `pnpm format` | Checks/formats the maintained sources/configuration/build gates listed in `scripts/format-source.mjs`. |
 | `pnpm test` | Runs existing Node behavior and release-boundary tests. |
 | `pnpm check` | Types, generated parity, semantic lint, formatting and tests. |
-| `pnpm build` | Type/parity gate plus a credential-free Wrangler dry run. |
+| `pnpm build` | Type/parity gate plus a local `cf build` followed by a prebuilt deployment dry run. |
 | `pnpm deploy` | Existing exact clean pushed-main guard, quality/build gates, upload and live identity/sharing checks. |
 
 `src/worker.ts` uses actual Fetcher/ExecutionContext types and its export must satisfy Cloudflare's `ExportedHandler<WorkerEnv>` contract. Both strict compiler environments check optional-property assignments and indexed access. `worker-configuration.d.ts` is generated with project-local `wrangler types --include-runtime=false --strict-vars=false`; rerun after binding changes. Worker compilation uses Workers globals; browser compilation uses DOM globals in `tsconfig.browser.json`, without combining incompatible global environments.

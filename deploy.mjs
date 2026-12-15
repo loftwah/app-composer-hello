@@ -7,8 +7,7 @@ import {CANONICAL_REPOSITORY,expectedTarget,isCanonicalProduction,verifyTarget,v
 // Refuse missing/malformed intent before Git, configuration parsing or provider calls.
 const target=expectedTarget(process.env);
 const originalDeployment=readFileSync('wrangler.jsonc','utf8');
-const {unstable_readConfig}=await import('wrangler');
-const deployment=unstable_readConfig({config:'wrangler.jsonc',env:''},{hideWarnings:true});
+const deployment=JSON.parse(originalDeployment);
 const git = (args) => execFileSync("git", args, { encoding: "utf8" }).trim();
 verifyTarget(deployment,target,git(['remote','get-url','origin']));
 if (git(["status", "--porcelain"]))
@@ -85,10 +84,17 @@ const stage = (name, work) => (timed ? timed.stage(name, work) : work());
 
 try {
   await stage('required checks', () => execFileSync('pnpm',['check'],{stdio:'inherit'}));
-  const deploymentArgs=["wrangler", "deploy", "--config", "wrangler.jsonc", "--env=", "--define", "BUILD_SHA:" + JSON.stringify(sha)];
-  await stage('dry-run build', () => execFileSync('pnpm',[...deploymentArgs,'--dry-run','--outdir','.private/release-build'],{stdio:'inherit'}));
+  const cf = ["--dir","cloudflare","exec","cf"];
+  const options = { stdio:"inherit", env:{...process.env,HELLO_BUILD_SHA:sha,CLOUDFLARE_ACCOUNT_ID:target.account} };
+  const deploymentArgs=[...cf,"deploy","--prebuilt","--mode","production","--no-provision"];
+  await stage('dry-run build', () => {
+    execFileSync('pnpm',[...cf,'build','--mode','production'],options);
+    execFileSync('pnpm',[...deploymentArgs,'--dry-run'],options);
+  });
   unchanged();
-  await stage('Worker upload', () => execFileSync("pnpm", deploymentArgs, { stdio: "inherit" }));
+  const {verifyUpload} = await import('./scripts/verify-upload.mjs');
+  verifyUpload(target,sha,deployment);
+  await stage('Worker upload', () => execFileSync("pnpm", deploymentArgs, options));
   await stage('live identity', async () => {
     for (let attempt = 0; attempt < 12; attempt++) {
       if (await verifyIdentity(target,sha,c.title)) return;

@@ -3,19 +3,21 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "pnpm source:write && wrangler dev --define BUILD_SHA:'\"development\"'",
+    "dev": "pnpm source:write && pnpm --dir cloudflare exec cf dev",
     "test": "node --test tests/*.test.mjs",
     "deploy": "node deploy.mjs",
     "source:write": "node scripts/build-source.mjs --write",
-    "check:types": "wrangler types --include-runtime=false --strict-vars=false --check && node scripts/build-source.mjs --check",
+    "check:types": "pnpm generate-types && wrangler types --include-runtime=false --strict-vars=false --check && node scripts/build-source.mjs --check",
     "lint": "node scripts/build-source.mjs --lint",
     "format:check": "node scripts/format-source.mjs --check",
     "format": "node scripts/format-source.mjs --write",
     "check": "pnpm check:types && pnpm lint && pnpm format:check && pnpm test",
-    "build": "pnpm check:types && wrangler deploy --dry-run --outdir dist"
+    "build": "pnpm check:types && pnpm --dir cloudflare exec cf build --mode production && pnpm --dir cloudflare exec cf deploy --prebuilt --mode production --no-provision --dry-run",
+    "generate-types": "pnpm --dir cloudflare exec cf workers types --no-include-runtime && tsc -p tsconfig.cf.json"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20261115.1",
+    "@types/node": "26.6.12",
     "prettier": "3.10.1",
     "typescript": "6.0.3",
     "wrangler": "4.158.0"

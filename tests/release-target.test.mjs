@@ -60,14 +60,16 @@ test(`a hidden ${file} edit during dry-run cannot reach actual deployment`,()=>{
   writeFileSync(join(workspace,'public/example.json'),'{}');
   git(['init','-b','main']);git(['remote','add','origin','https://github.com/fictional/hello.git']);git(['add','.']);git(['-c','user.name=Fictional fixture','-c','user.email=fixture@example.test','commit','-m','Fictional fixture']);
   const sha=git(['rev-parse','HEAD']);git(['update-ref','refs/remotes/origin/main',sha]);
-  mkdirSync(join(workspace,'node_modules/wrangler'),{recursive:true});
-  writeFileSync(join(workspace,'node_modules/wrangler/package.json'),'{"type":"module","exports":"./index.mjs"}');
-  writeFileSync(join(workspace,'node_modules/wrangler/index.mjs'),'import {readFileSync} from "node:fs";export const unstable_readConfig=()=>JSON.parse(readFileSync("wrangler.jsonc"));');
   writeFileSync(join(bin,'gh'),'#!/bin/sh\nprintf "%s\\n" "'+sha+'"\n',{mode:0o755});
   // The real deploy script/Git execute; only provider, build and deploy IO are fixtures.
-  writeFileSync(join(bin,'pnpm'),'#!/bin/sh\nif [ "$1" = test ] || [ "$1" = check ]; then exit 0; fi\ncase "$*" in *--dry-run*) git update-index '+flag+' '+file+'; printf " " >> '+file+'; exit 0;; esac\nprintf "unexpected deployment" > "$RELEASE_TEST_MARKER"\n',{mode:0o755});
+  writeFileSync(join(bin,'pnpm'),'#!/bin/sh\nif [ "$1" = test ] || [ "$1" = check ]; then exit 0; fi\ncase "$*" in *"cf build"*) exit 0;; *--dry-run*) git update-index '+flag+' '+file+'; printf " " >> '+file+'; exit 0;; esac\nprintf "unexpected deployment" > "$RELEASE_TEST_MARKER"\n',{mode:0o755});
   assert.throws(()=>execFileSync(process.execPath,['deploy.mjs'],{cwd:workspace,env:{...env,PATH:bin+':'+process.env.PATH,HOME:fixture,RELEASE_TEST_MARKER:marker},encoding:'utf8',stdio:['ignore','pipe','pipe']}),error=>error.status===1&&String(error.stderr).includes('workspace changed'));
   assert.equal(git(['status','--porcelain']),'');assert.equal(existsSync(marker),false);
   assert.equal(readFileSync(join(workspace,file),'utf8').endsWith(' '),true);
  }finally{rmSync(fixture,{recursive:true});}
+});
+
+test('fork operators cannot select the original account or production host',()=>{
+ for(const patch of [{HELLO_ACCOUNT_ID:'1003dc1d93af0ebea56b2f1252f89627'},{HELLO_ORIGIN:'https://ready.loftwah.com'},{HELLO_ORIGIN:'https://composer-hello.loftwah.workers.dev'}])
+   assert.throws(()=>expectedTarget({...env,...patch}),/own account/);
 });

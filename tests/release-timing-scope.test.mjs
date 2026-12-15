@@ -29,9 +29,6 @@ function releaseFixture(t,intent){
  git(['init','-b','main']);git(['remote','add','origin',intent.remote]);git(['add','.']);
  git(['-c','user.name=Fictional','-c','user.email=fixture@example.test','commit','-m','fixture']);
  const sha=git(['rev-parse','HEAD']);git(['update-ref','refs/remotes/origin/main',sha]);
- mkdirSync(join(workspace,'node_modules/wrangler'),{recursive:true});
- writeFileSync(join(workspace,'node_modules/wrangler/package.json'),'{"type":"module","exports":"./index.mjs"}');
- writeFileSync(join(workspace,'node_modules/wrangler/index.mjs'),'import {readFileSync} from "node:fs";export const unstable_readConfig=()=>JSON.parse(readFileSync("wrangler.jsonc"));');
  const ghLog=join(dir,'gh.log');
  writeFileSync(join(bin,'gh'),'#!/bin/sh\nprintf "%s\\n" "$*" >> "$GH_LOG"\nprintf "%s\\n" "$EXPECTED_SHA"\n',{mode:0o755});
  // Force a failure at the first required check: timing is already armed, so the

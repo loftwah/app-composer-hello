@@ -6,7 +6,11 @@ MIT, independently deployable Hello World reference for App Composer. Configurab
 
 ## Select the release target
 
-Reviewed 14 October 2026. A copied configuration is not permission to deploy to its original account or domain. Your agent must select the intended GitHub repository, Cloudflare account, Worker and exact HTTPS origin before release, then configure `wrangler.jsonc` to match. Source must be reviewed, committed and pushed to main in that selected repository.
+A copied configuration is not permission to deploy to its original account or domain. Your agent must select the intended GitHub repository, Cloudflare account, Worker and exact HTTPS origin before release, then configure `wrangler.jsonc` to match. Source must be reviewed, committed and pushed to main in that selected repository.
+
+Use strict JSON in `wrangler.jsonc`. Get Ready and the Cloudflare CLI workspace both read this inventory. In a fork, replace `account_id`, `name` and `vars.PUBLIC_ORIGIN` with your own account, Worker name and HTTPS origin. For a custom domain set the sole route pattern to your hostname and keep `custom_domain` true. For workers.dev remove `routes` and set the origin to `https://YOUR_WORKER.YOUR_SUBDOMAIN.workers.dev`. Keep the asset binding, compatibility date and Worker entry point intact. A fork cannot release to the original account or hostname.
+
+Run `pnpm install --frozen-lockfile`, then `pnpm dev` for a local preview. Check that `/build.json` reports `development`. Run `pnpm build` for a dry run. After reviewing and pushing main, pass the same identifiers explicitly.
 
 ```sh
 HELLO_REPOSITORY=YOUR_GITHUB_OWNER/YOUR_REPOSITORY \
@@ -15,11 +19,11 @@ HELLO_WORKER=YOUR_WORKER_NAME \
 HELLO_ORIGIN=https://YOUR_HOST pnpm deploy
 ```
 
-These are non-secret target identifiers. Authentication stays in your authorised GitHub/Wrangler environment. Get Ready supplies them from its already verified scope; it still executes only the maintained reference. This standalone command does not provision a customer fork, domain or account.
+These are non-secret target identifiers. Authentication stays in your authorised GitHub and Cloudflare environment. Get Ready supplies them from its already verified scope; it still executes only the maintained reference. This standalone command does not provision a customer fork, domain or account.
 
 The release refuses absent intent, credential-bearing origins/remotes, another process account, mismatched repository/configuration and extra custom-domain routes before deployment. A custom-domain target requires exactly that hostname. A workers.dev target requires its selected Worker, `workers_dev: true` and no custom routes; your agent must separately verify the account subdomain and authorise any provisioning. Official [Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/) and [workers.dev routing](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/) reviewed 14 October 2026.
 
-The guard verifies actual GitHub main, reruns `pnpm check` (strict Worker/browser types, generated parity, scoped lint/format and tests), builds/deploys through the pinned Wrangler with the explicit root configuration, then checks the selected origin's exact app/source/title/contract with bounded retries. Redirects and another hostname cannot satisfy verification. It no longer probes the launch operator's hostname when configured for another target. Local `pnpm test` has no network/deployment side effects. Physical devices and a real customer-owned deployment remain separate acceptance gates.
+The guard verifies actual GitHub main, reruns `pnpm check` (strict Worker/browser types, generated parity, scoped lint/format and tests), builds with the pinned Cloudflare CLI and checks the generated account, hostname, Worker identity, bindings and asset bytes before uploading that same build, then checks the selected origin's exact app/source/title/contract with bounded retries. Redirects and another hostname cannot satisfy verification. It no longer probes the launch operator's hostname when configured for another target. Local `pnpm test` has no network/deployment side effects. Physical devices and a real customer-owned deployment remain separate acceptance gates.
 
 ![Current Hello from Loftwah. · App Composer public screen](docs/images/public-reference-20261018.png)
 
