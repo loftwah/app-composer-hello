@@ -376,3 +376,21 @@ button {
     border-color: transparent;
   }
 }
+
+.try-link:not([hidden]) {display:block; margin:12px 0; width:fit-content}
+.try-hello:not([hidden]) {display:grid; gap:22px; grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr)); margin:18px 0 28px; align-items:start}
+.try-hello > div {min-width:0}
+.hello-controls {display:grid; gap:12px}
+.hello-controls label {display:grid; gap:4px; font-weight:600; min-width:0}
+.hello-controls :is(input,textarea,select) {min-width:0; width:100%; min-height:44px; padding:10px; font:inherit; font-weight:400; border:1px solid var(--control); background:var(--field); color:var(--fg); border-radius:10px}
+.hello-preview {display:flow-root; padding:20px; border-radius:16px; background:#f5f7ff; color:#161e2a; overflow-wrap:anywhere; border:1px solid var(--control)}
+.hello-preview[data-appearance=midnight] {background:#121c30; color:white}
+.hello-preview img {float:right; border-radius:12px; margin:0 0 8px 10px}
+.hello-preview h3 {margin:6px 0; font-size:clamp(23px,3vw,36px); line-height:1.1; color:inherit}
+.hello-preview p {margin:0; color:inherit}
+.hello-save {display:flex; flex-wrap:wrap; gap:8px}
+.hello-save button {white-space:normal; min-height:44px}
+@media(max-width:700px) { .hello .try-link {grid-column:1/-1} }
+.hello-save button {font:inherit; border-radius:12px; padding:9px 12px; border:1px solid var(--control); cursor:pointer}
+.hello-save button.secondary {background:var(--field); color:var(--fg)}
+.hello-save button:disabled {opacity:.65; cursor:default}

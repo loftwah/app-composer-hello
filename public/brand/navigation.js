@@ -58,3 +58,53 @@
         });
     }
 })();
+// Keep draft text separate from the deployed page and its public share action.
+(() => {
+    const editor = document.querySelector(".try-hello");
+    if (!editor)
+        return;
+    const greeting = editor.querySelector("[data-greeting]");
+    const intro = editor.querySelector("[data-intro]");
+    const theme = editor.querySelector("[data-appearance]");
+    const preview = editor.querySelector(".hello-preview");
+    const note = editor.querySelector("[data-hello-note]");
+    const save = editor.querySelector("[data-save-hello]");
+    const link = document.querySelector(".try-link");
+    const refresh = () => {
+        const title = greeting.value.trim();
+        preview.dataset.appearance = theme.value;
+        preview.querySelector("h3").textContent = title || "Your greeting";
+        preview.querySelector("p").textContent = intro.value;
+        note.textContent = title ? "" : "Enter a greeting to download your file.";
+        save.disabled = !title;
+    };
+    editor.addEventListener("input", refresh);
+    editor.querySelector("[data-reset-hello]").addEventListener("click", () => {
+        greeting.value = greeting.defaultValue;
+        intro.value = intro.defaultValue;
+        theme.selectedIndex = theme.options[1]?.defaultSelected ? 1 : 0;
+        refresh();
+        greeting.focus();
+    });
+    save.addEventListener("click", () => {
+        const config = {
+            title: greeting.value.trim(),
+            intro: intro.value,
+            theme: theme.value,
+        };
+        if (!config.title)
+            return;
+        const file = new Blob([JSON.stringify(config, null, 2) + "\n"], {
+            type: "application/json",
+        });
+        const download = document.createElement("a");
+        download.download = "config.json";
+        download.href = URL.createObjectURL(file);
+        download.click();
+        window.setTimeout(() => URL.revokeObjectURL(download.href), 60000);
+    });
+    refresh();
+    editor.hidden = false;
+    link.hidden = false;
+    link.addEventListener("click", () => greeting.focus({ preventScroll: true }));
+})();
