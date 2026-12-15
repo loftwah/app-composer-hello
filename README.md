@@ -4,6 +4,16 @@
 
 MIT, independently deployable Hello World reference for App Composer. Configurable `config.json`; no database or user data. Use `pnpm install` and `pnpm dev` locally. Deployment proves `/build.json` exact source identity, not mere HTTP 200. Disposable reference is noindex. Retaining or publishing it requires a reviewed indexing policy.
 
+## Try a greeting
+
+[<img src="public/brand/hello-icon-20261018-96.png" alt="Hello" width="36" height="36"> Open Hello in App Composer’s Get Ready journey](https://composer.loftwah.com/ready)
+
+[Try the editor](https://ready.loftwah.com/#hello-greeting). Choose Field notes or Night radio, edit the text and download `config.json`. **Open a saved config.json** loads a previous download in the browser. **Restore draft** undoes the last example, file import or reset.
+
+![Night radio in the Hello editor with its Midnight preview](docs/images/night-radio-preview.jpg)
+
+This screenshot shows the local editor. To run the greeting, replace `config.json` in your own copy and run `pnpm dev`. Open the local address again and compare the heading with the title in `/build.json`. A development build stays on your machine. After release, check the greeting and commit at your public address.
+
 ## Select the release target
 
 A copied configuration is not permission to deploy to its original account or domain. Your agent must select the intended GitHub repository, Cloudflare account, Worker and exact HTTPS origin before release, then configure `wrangler.jsonc` to match. Source must be reviewed, committed and pushed to main in that selected repository.

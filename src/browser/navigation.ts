@@ -77,8 +77,85 @@
     note.textContent = title ? "" : "Enter a greeting to download your file.";
     save.disabled = !title;
   };
-  editor.addEventListener("input", refresh);
+  const open = editor.querySelector<HTMLInputElement>("[data-open-hello]")!;
+  const undo = editor.querySelector<HTMLButtonElement>("[data-undo-hello]")!;
+  let previous: [string, string, string] | undefined;
+  let revision = 0;
+  editor.addEventListener("input", (event) => {
+    if (event.target !== open) {
+      revision++;
+      refresh();
+    }
+  });
+  const apply = (title: string, description: string, appearance: string) => {
+    revision++;
+    previous = [greeting.value, intro.value, theme.value];
+    undo.hidden = false;
+    greeting.value = title;
+    intro.value = description;
+    theme.value = appearance;
+    refresh();
+    note.textContent = title + " is ready to edit.";
+  };
+  undo.addEventListener("click", () => {
+    if (!previous) return;
+    apply(...previous);
+    undo.hidden = true;
+    previous = undefined;
+    refresh();
+    greeting.focus();
+  });
+  editor
+    .querySelectorAll<HTMLButtonElement>("[data-example]")
+    .forEach((button) => {
+      button.addEventListener("click", () => {
+        if (button.dataset.example === "daylight") {
+          apply(
+            "Field notes",
+            "A sketchbook of the plants and birds along the creek.",
+            "daylight",
+          );
+        } else {
+          apply(
+            "Night radio",
+            "A late set of instrumentals for the last train home.",
+            "midnight",
+          );
+        }
+      });
+    });
+  open.addEventListener("change", async () => {
+    const file = open.files?.[0];
+    if (!file) return;
+    const current = ++revision;
+    open.value = "";
+    try {
+      if (file.size > 8192) throw Error();
+      const draft = JSON.parse(await file.text());
+      if (current !== revision) return;
+      if (
+        typeof draft?.title !== "string" ||
+        !draft.title.trim() ||
+        draft.title.length > greeting.maxLength ||
+        /[\r\n]/.test(draft.title) ||
+        typeof draft.intro !== "string" ||
+        draft.intro.length > intro.maxLength ||
+        (draft.theme !== "midnight" && draft.theme !== "daylight") ||
+        Object.keys(draft).length !== 3
+      )
+        throw Error();
+      apply(draft.title, draft.intro, draft.theme);
+      note.textContent = "Opened in this tab. The build is unchanged.";
+    } catch {
+      if (current === revision)
+        note.textContent =
+          "Couldn’t open that file. Choose a config.json downloaded from this preview. Your draft is unchanged.";
+    }
+  });
   editor.querySelector("[data-reset-hello]")!.addEventListener("click", () => {
+    previous = [greeting.value, intro.value, theme.value];
+    undo.hidden = false;
+    revision++;
     greeting.value = greeting.defaultValue;
     intro.value = intro.defaultValue;
     theme.selectedIndex = theme.options[1]?.defaultSelected ? 1 : 0;

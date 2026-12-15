@@ -109,6 +109,11 @@ const renderFirstSignal = (commit: string, title: string) => `
           <option value="daylight">Daylight</option>
           <option value="midnight"${config.theme === "midnight" ? " selected" : ""}>Midnight</option>
         </select></label>
+        <div class="hello-examples" role="group" aria-label="Try an example">
+          <button type="button" data-example="daylight"><img src="/brand/small-beginning-poster.webp" alt="" width="54" height="60"><span>Field notes<small>Daylight</small></span></button>
+          <button type="button" data-example="midnight"><img src="/brand/hello-art-v4-480.webp" alt="" width="54" height="60"><span>Night radio<small>Midnight</small></span></button>
+        </div>
+        <label>Open a saved config.json<input type="file" data-open-hello accept=".json,application/json"></label>
       </div>
       <div>
         <div class="hello-preview">
@@ -116,9 +121,10 @@ const renderFirstSignal = (commit: string, title: string) => `
           <small>Local preview</small>
           <h3></h3><p></p>
         </div>
-        <p>Use this file as <code>config.json</code> in your copy of Hello. Your edits stay in this tab. The live build below stays the same.</p>
+        <p>Use this file as <code>config.json</code> in your copy of Hello. Your edits stay in this tab. The build below stays the same.</p>
         <div class="hello-save"><button type="button" class="button" data-save-hello>Download config.json</button>
-        <button type="button" class="secondary" data-reset-hello>Reset</button></div>
+        <button type="button" class="secondary" data-reset-hello>Reset</button>
+        <button type="button" class="secondary" data-undo-hello hidden>Restore draft</button></div>
         <p role="status" data-hello-note></p>
       </div>
     </section>
@@ -132,9 +138,10 @@ const renderFirstSignal = (commit: string, title: string) => `
         </div>
       </div>
       <div class="first-signal-card">
-        <h3>Live build</h3>
+        <h3>${commit === "development" ? "Development build" : "Live build"}</h3>
         <dl class="first-signal-build">
           <dt>Greeting</dt><dd>${esc(title)}</dd>
+          <dt>Theme</dt><dd>${esc(config.theme)}</dd>
           <dt>Commit</dt><dd><code>${esc(commit)}</code></dd>
         </dl>
         <p>When your agent deploys your app, check the commit at your app’s address against the source you shipped.</p>

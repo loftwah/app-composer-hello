@@ -58,6 +58,53 @@ for (const [engine, width] of [
     );
     await page.locator("[data-reset-hello]").click();
     assert.equal(await greeting.inputValue(), live);
+    for (const [theme, title] of [
+      ["daylight", "Field notes"],
+      ["midnight", "Night radio"],
+    ]) {
+      const example = page.locator(`[data-example="${theme}"]`);
+      if (width < 500) await example.tap();
+      else await example.click();
+      assert.equal(await greeting.inputValue(), title);
+      assert.equal(
+        await page.locator(".hello-preview").getAttribute("data-appearance"),
+        theme,
+      );
+    }
+    if (process.env.CAPTURE) {
+      await page
+        .locator(".try-hello")
+        .screenshot({ path: process.env.CAPTURE + width + "examples.jpg" });
+      if (width === 1440)
+        await file.saveAs(process.env.CAPTURE + "config.json");
+    }
+    const picker = page.locator("[data-open-hello]");
+    for (const bad of [
+      "oops",
+      JSON.stringify({ ...draft, title: "x".repeat(81) }),
+      JSON.stringify({ ...draft, theme: "system" }),
+      JSON.stringify({ ...draft, extra: 1 }),
+    ]) {
+      await picker.setInputFiles({
+        name: "config.json",
+        mimeType: "application/json",
+        buffer: Buffer.from(bad),
+      });
+      await page
+        .getByText("Your draft is unchanged.", { exact: false })
+        .waitFor({ timeout: 3000 });
+      assert.equal(await greeting.inputValue(), "Night radio");
+    }
+    await picker.setInputFiles(await file.path());
+    await page
+      .getByText("Opened in this tab.", { exact: false })
+      .waitFor({ timeout: 3000 });
+    assert.equal(await greeting.inputValue(), draft.title);
+    assert.equal(await page.locator("[data-intro]").inputValue(), draft.intro);
+    assert.equal(await page.locator("h1").textContent(), live);
+    await page.locator("[data-undo-hello]").click();
+    assert.equal(await greeting.inputValue(), "Night radio");
+    assert(await page.locator("[data-undo-hello]").isHidden());
     assert.deepEqual(errors, []);
     console.log(width, "preview, validation, JSON round trip and reset passed");
   } finally {
