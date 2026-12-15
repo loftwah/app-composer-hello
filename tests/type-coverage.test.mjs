@@ -53,6 +53,12 @@ test("the project gate rejects Worker, binding, context and browser type errors"
     const cases = [
       [
         "src/worker.ts",
+        "const probe = health(req,",
+        "const unusedMarker = true;\n    const probe = health(req,",
+        /TS6133/,
+      ],
+      [
+        "src/worker.ts",
         "return env.ASSETS.fetch(req)",
         "return env.ASSETS.missingMethod(req)",
         /TS2339/,

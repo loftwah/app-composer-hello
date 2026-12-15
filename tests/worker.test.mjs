@@ -122,6 +122,7 @@ test("assets retain the actual request and response; fictional page values are e
   assert.equal(f.assets[0], asset);
   const page = await worker.fetch(request("/"), f.env, f.context);
   const html = await page.text();
+  assert.ok(html.includes("This page shows build " + revision.slice(0, 12)));
   assert.match(html, /Fictional &lt;welcome&gt; &amp; &quot;forms&quot;/);
   assert.match(html, /&lt;script&gt;canary&lt;\/script&gt;/);
   assert.doesNotMatch(html, /<script>canary/);

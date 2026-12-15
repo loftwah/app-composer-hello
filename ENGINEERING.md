@@ -8,11 +8,11 @@ The `cloudflare` package runs cf 1.1.0 with Wrangler 4.164.0 as its bundler. Kee
 | --- | --- |
 | `pnpm dev` | Strictly checks/emits local source, then starts `cf dev` with an explicit development build identity. |
 | `pnpm source:write` | Strictly checks Worker/browser source and emits committed readable distributions in memory. |
-| `pnpm check:types` | Checks configuration-derived bindings and both strict compiler environments, then rejects stale generated files. |
+| `pnpm check:types` | Checks configuration-derived bindings and both strict compiler environments including unused locals and parameters, then rejects stale generated files. |
 | `pnpm lint` | TypeScript semantic unused-local/parameter checks over maintained Worker/browser source. This initial scoped lint is not an ESLint claim. |
 | `pnpm format:check` / `pnpm format` | Checks/formats the maintained sources/configuration/build gates listed in `scripts/format-source.mjs`. |
 | `pnpm test` | Runs existing Node behavior and release-boundary tests. |
-| `pnpm check` | Types, generated parity, semantic lint, formatting and tests. |
+| `pnpm check` | One compiler pass per source environment covers types, generated parity and semantic lint. Formatting and tests follow. |
 | `pnpm build` | Type/parity gate plus a local `cf build` followed by a prebuilt deployment dry run. |
 | `pnpm deploy` | Existing exact clean pushed-main guard, quality/build gates, upload and live identity/sharing checks. |
 

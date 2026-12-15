@@ -15,7 +15,7 @@ for (const name of ["tsconfig.json", "tsconfig.browser.json"]) {
       ts.flattenDiagnosticMessageText(config.error.messageText, "\n"),
     );
   const parsed = ts.parseJsonConfigFileContent(config.config, ts.sys, root);
-  if (mode === "--lint")
+  if (mode !== "--write")
     Object.assign(parsed.options, {
       noUnusedLocals: true,
       noUnusedParameters: true,

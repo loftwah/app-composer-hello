@@ -10,7 +10,7 @@ A copied configuration is not permission to deploy to its original account or do
 
 Use strict JSON in `wrangler.jsonc`. Get Ready and the Cloudflare CLI workspace both read this inventory. In a fork, replace `account_id`, `name` and `vars.PUBLIC_ORIGIN` with your own account, Worker name and HTTPS origin. For a custom domain set the sole route pattern to your hostname and keep `custom_domain` true. For workers.dev remove `routes` and set the origin to `https://YOUR_WORKER.YOUR_SUBDOMAIN.workers.dev`. Keep the asset binding, compatibility date and Worker entry point intact. A fork cannot release to the original account or hostname.
 
-Run `pnpm install --frozen-lockfile`, then `pnpm dev` for a local preview. Check that `/build.json` reports `development`. Run `pnpm build` for a dry run. After reviewing and pushing main, pass the same identifiers explicitly.
+Run `pnpm install --frozen-lockfile`, then `pnpm dev` for a local preview. Check that `/build.json` reports `development`. For a local dry run use `pnpm build`. You can skip this separate command when releasing because `pnpm deploy` always runs a dry run on the exact build it uploads. After reviewing and pushing main, pass the same identifiers explicitly.
 
 ```sh
 HELLO_REPOSITORY=YOUR_GITHUB_OWNER/YOUR_REPOSITORY \

@@ -11,7 +11,7 @@
     "lint": "node scripts/build-source.mjs --lint",
     "format:check": "node scripts/format-source.mjs --check",
     "format": "node scripts/format-source.mjs --write",
-    "check": "pnpm check:types && pnpm lint && pnpm format:check && pnpm test",
+    "check": "pnpm check:types && pnpm format:check && pnpm test",
     "build": "pnpm check:types && pnpm --dir cloudflare exec cf build --mode production && pnpm --dir cloudflare exec cf deploy --prebuilt --mode production --no-provision --dry-run",
     "generate-types": "pnpm --dir cloudflare exec cf workers types --no-include-runtime && tsc -p tsconfig.cf.json"
   },
