@@ -19,7 +19,9 @@ for (const [engine, width] of [
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(origin);
-    await page.locator(".try-link").click({ timeout: 5000 });
+    await page.locator(".try-link").focus({ timeout: 5000 });
+    await page.keyboard.press("Enter");
+    await page.locator("[data-greeting]:focus").waitFor({ timeout: 3000 });
     const greeting = page.locator("[data-greeting]");
     const save = page.locator("[data-save-hello]");
     const live = await page.locator("h1").textContent();

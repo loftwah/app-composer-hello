@@ -1,6 +1,6 @@
 # Engineering baseline
 
-Reviewed 25 October 2026 for the #316/#321 toolchain update. This is the first #175 type-coverage slice, using Node 22, pinned pnpm 12.8.1, TypeScript 6.0.3, Wrangler 4.152.0 and Prettier 3.9.10. Node/pnpm run local tools; Cloudflare Workers execute the deployed application. Bun is not part of this tested command contract. Use `pnpm install --frozen-lockfile`; the existing reviewed esbuild/workerd native-build policy stays in `pnpm-workspace.yaml`.
+The maintained version pins live in .node-version, package.json and cloudflare/package.json. Use pnpm exec wrangler --version and pnpm --dir cloudflare exec cf --version to check the project tools. Node/pnpm run local tools; Cloudflare Workers execute the deployed application. Bun is not part of this tested command contract. Use `pnpm install --frozen-lockfile`; the existing reviewed esbuild/workerd native-build policy stays in `pnpm-workspace.yaml`.
 
 The `cloudflare` package runs cf 1.1.0 with Wrangler 4.164.0 as its bundler. Keeping it separate avoids auto-detecting Hugo from the starter configuration. The root Wrangler 4.158.0 remains pinned for Get Ready. Both paths read the same strict JSON target inventory. Run `pnpm generate-types` to check the cf bindings against the Worker.
 
@@ -23,3 +23,7 @@ The `cloudflare` package runs cf 1.1.0 with Wrangler 4.164.0 as its bundler. Kee
 Maintained browser source: `src/browser/navigation.ts` → `public/brand/navigation.js`. `src/publisher.mts` produces its `.mjs` and `.d.mts` together; declarations no longer independently assert an unchecked implementation. Build/check never write a temporary project or require a compiler in the deployed browser. Edit the TS/MTS source, run `pnpm source:write`, and commit the reviewed source and output together.
 
 Scope exceptions remain explicit: small Node distribution/test tools are JavaScript; shared launcher/sharing/performance files and vendor bundles retain their existing independent copied-source/provenance boundaries and notices. The launcher is checked and copied from Composer; no runtime Composer dependency is added. Legacy tooling outside the formatter's listed scope is not claimed to be newly formatted. Wider #175 coverage and Composer's verified Get Ready snapshot integration remain separate gates.
+
+## Greeting preview
+
+With Playwright available, run `node tests/hello-preview.browser.mjs http://localhost:4497` using the actual local URL printed by the dev server. Set PLAYWRIGHT_MODULE to an installed Playwright module path if it lives outside the checkout. For a release, repeat against the verified origin. The check uses an isolated browser and reads the downloaded file. It never deploys the draft.

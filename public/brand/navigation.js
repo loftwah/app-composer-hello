@@ -106,5 +106,4 @@
     refresh();
     editor.hidden = false;
     link.hidden = false;
-    link.addEventListener("click", () => greeting.focus({ preventScroll: true }));
 })();
