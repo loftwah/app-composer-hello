@@ -108,17 +108,19 @@ test("the local launcher indexes LDraw for search and keeps its keyboard contrac
   );
   assert.equal(
     createHash("sha256").update(launcher).digest("hex"),
-    "a350224e2c4fe6d2a9a808412901e67d3f192891290496bbf71046a54ef3a78e",
+    "0192d69df31d80bb5474bc6a7479e94b5f8eba007c23d350c589de3b969ea900",
     "the local Apps menu must match the reviewed Composer distribution",
   );
   assert.match(
     launcher,
-    /name: "LDraw", description: "Draw and save editable diagrams locally, then export PNG or SVG\.", keywords: "draw drawing diagram excalidraw scene png svg local offline", aliases: \["draw", "diagram", "drawing"\], audience: "public", group: "apps", href: "https:\/\/ldraw\.loftwah\.com\/", image: "apps\/ldraw-tile-fa7a2ab6171c-010cfbd2-r2-96\.webp", catalogue: "ldraw"/,
+    /name: "LDraw", description: "Draw and save editable diagrams locally, then export PNG or SVG\.", keywords: "draw drawing diagram excalidraw scene png svg local offline", aliases: \["draw", "diagram", "drawing"\], audience: "public", group: "apps", href: "https:\/\/ldraw\.loftwah\.com\/", image: "apps\/ldraw-mark-03fbc34fa9f7\.svg", catalogue: "ldraw"/,
   );
   assert.match(
     launcher,
-    /const text = \(entry\.textContent \?\? ""\)\.replace\(\/\\s\+\/g, " "\)\.trim\(\);/,
+    /const text = searchable\(description \+ " " \+ keywords\);/,
   );
+  assert.match(launcher, /const label = searchable\(name\);/);
+  assert.match(launcher, /const alias = searchable\(aliases\.join\(" "\)\);/);
   assert.match(
     launcher,
     /value\.normalize\("NFD"\)\.replace\(\/\\p\{Diacritic\}\/gu, ""\)\.toLocaleLowerCase\("en"\)/,
