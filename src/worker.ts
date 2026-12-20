@@ -144,12 +144,24 @@ const renderFirstSignal = (commit: string, title: string) => `
       <div class="first-signal-card" id="build-proof" tabindex="-1">
         <h3>${commit === "development" ? "Development build" : "Live build"}</h3>
         <dl class="first-signal-build">
+          <dt data-address-label hidden>Address</dt><dd data-build-address hidden></dd>
           <dt>Greeting</dt><dd>${esc(title)}</dd>
           <dt>Theme</dt><dd>${esc(config.theme)}</dd>
           <dt>Commit</dt><dd><code data-page-commit>${esc(commit)}</code></dd>
         </dl>
-        <p>Check this page against its build file. To verify your own release, compare the commit at your address with the source you shipped.</p>
-        <button type="button" class="button" data-check-build hidden>Check this build</button>
+        <p>Check this page against its build file. For your own release, open this check at your app’s address.</p>
+        <div class="build-actions">
+          ${
+            commit === "development"
+              ? ""
+              : `<div data-release-compare hidden>
+            <label for="expected-commit">Expected commit (optional)</label>
+            <input id="expected-commit" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="commit-help" />
+            <small id="commit-help">Run <code>git rev-parse HEAD</code> in the copy you shipped. Paste all 40 characters to compare here in your browser.</small>
+          </div>`
+          }
+          <button type="button" class="button" data-check-build hidden>Check this build</button>
+        </div>
         <p role="status" data-build-result></p>
         <a href="/build.json">Read this deployment’s build</a>
       </div>

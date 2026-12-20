@@ -271,10 +271,36 @@
     const title = document.querySelector("h1")?.textContent;
     if (!button || !result || !revision || title == null)
         return;
+    // A local Worker can see the production route while serving localhost.
+    const address = document.querySelector("[data-build-address]");
+    const label = document.querySelector("[data-address-label]");
+    if (address && label) {
+        address.textContent = location.host;
+        address.hidden = label.hidden = false;
+    }
+    const expected = document.querySelector("#expected-commit");
+    const compare = expected?.closest("[data-release-compare]");
+    if (compare)
+        compare.hidden = false;
+    expected?.addEventListener("input", () => {
+        expected.removeAttribute("aria-invalid");
+        result.textContent = "";
+        button.textContent = "Check this build";
+    });
     button.hidden = false;
     button.addEventListener("click", async () => {
         if (button.hasAttribute("aria-busy"))
             return;
+        const target = expected?.value.trim().toLowerCase();
+        if (expected && target && !/^[a-f0-9]{40}$/.test(target)) {
+            expected.setAttribute("aria-invalid", "true");
+            result.textContent =
+                "Paste the full 40-character commit or clear the field to check just this page.";
+            expected.focus();
+            return;
+        }
+        if (expected)
+            expected.readOnly = true;
         button.setAttribute("aria-busy", "true");
         button.setAttribute("aria-disabled", "true");
         result.textContent = `Checking ${location.host}…`;
@@ -297,6 +323,12 @@
             if (data.commit !== revision || data.title !== title) {
                 result.textContent = `The build at ${location.host} differs from this page. Save your draft before reloading.`;
             }
+            else if (target && target !== revision) {
+                result.textContent = `The page and build agree, but ${location.host} serves a different commit than you expected. Check the address and the release you shipped.`;
+            }
+            else if (target) {
+                result.textContent = `The greeting and build at ${location.host} match this page. The full commit matches the one you supplied.`;
+            }
             else {
                 result.textContent =
                     revision === "development"
@@ -310,6 +342,8 @@
             button.textContent = "Retry build check";
         }
         finally {
+            if (expected)
+                expected.readOnly = false;
             clearTimeout(timer);
             button.removeAttribute("aria-busy");
             button.removeAttribute("aria-disabled");

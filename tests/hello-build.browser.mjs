@@ -12,6 +12,7 @@ for (const [engine, width] of [
   const browser = await engine.launch();
   const page = await browser.newPage({
     viewport: { width, height: 844 },
+    extraHTTPHeaders: { "X-Composer-Verification": "1" },
     reducedMotion: "reduce",
     isMobile: width < 500,
     hasTouch: width < 500,
@@ -46,11 +47,57 @@ for (const [engine, width] of [
     const result = page.locator("[data-build-result]");
     await tap(".steps a");
     await page.locator("#build-proof:focus").waitFor();
+    const expected = page.getByRole("textbox", { name: "Expected commit" });
+    const release = build.commit !== "development";
+    assert.equal(await expected.count(), Number(release));
+    assert(
+      (await page.locator(".first-signal-build").innerText()).includes(
+        new URL(origin).host,
+      ),
+    );
     if (width >= 500) {
+      if (release) {
+        await page.keyboard.press("Tab");
+        assert(await expected.evaluate((n) => n === document.activeElement));
+      }
       await page.keyboard.press("Tab");
       assert(await check.evaluate((n) => n === document.activeElement));
     }
     const url = origin + "/build.json";
+    if (release) {
+      await expected.fill(build.commit.slice(0, 12));
+      await tap("[data-check-build]");
+      assert.equal(await expected.getAttribute("aria-invalid"), "true");
+      assert(await expected.evaluate((n) => n === document.activeElement));
+      assert.match(await result.innerText(), /40-character/);
+      await expected.fill(
+        build.commit === "a".repeat(40) ? "b".repeat(40) : "a".repeat(40),
+      );
+      assert.equal(await result.innerText(), "");
+      await tap("[data-check-build]");
+      await result.getByText(/different commit/).waitFor();
+      await expected.fill(build.commit.toUpperCase());
+      let releaseRequest;
+      const stall = new Promise((resolve) => {
+        releaseRequest = resolve;
+      });
+      await page.route(
+        url,
+        async (route) => {
+          await stall;
+          await route.continue();
+        },
+        { times: 1 },
+      );
+      await tap("[data-check-build]");
+      await result.getByText(/Checking/).waitFor();
+      assert(await expected.evaluate((n) => n.readOnly));
+      releaseRequest();
+      await result.getByText(/one you supplied/).waitFor();
+      assert(await expected.isEditable());
+      await expected.fill("");
+      assert.equal(await result.innerText(), "");
+    }
     const intercept = page.waitForRequest(url);
     await page.route(url, (route) => route.abort("internetdisconnected"), {
       times: 1,
@@ -92,6 +139,8 @@ for (const [engine, width] of [
     assert.equal(await solid.getAttribute("aria-pressed"), "true");
     for (const selector of [
       ".app-tools",
+      ".build-actions",
+      ".public-page-share",
       ".first-signal-actions",
       ".hello-save",
     ]) {

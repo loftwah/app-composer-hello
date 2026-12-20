@@ -278,7 +278,7 @@ button {
 .first-signal-build code{font-size:.875rem;white-space:normal}
 @supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))){
   @media(prefers-reduced-transparency:no-preference) and (prefers-contrast:no-preference) and (forced-colors:none){
-    :root:not([data-first-signal-solid]) :is(.first-signal-actions, .hello-save, .app-header .app-tools){
+    :root:not([data-first-signal-solid]) :is(.first-signal-actions, .hello-save, .app-header .app-tools, .build-actions, .public-page-share){
       background:color-mix(in srgb,var(--surface) 92%,transparent);
       -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)
     }
@@ -346,7 +346,7 @@ button {
     main :is(button, .button) { border-radius: 10px; }
     main :is(input:not([type=checkbox],[type=radio],[type=range]), textarea) { border-radius: 8px; }
     main summary { cursor: pointer; }
-    main :is(button, .button):not(:disabled) { min-height: 42px; }
+    main :is(button, .button):not(:disabled) { min-height: 44px; }
     @media (max-width: 640px) {
       body > header { padding-block: 12px; }
     }
@@ -433,3 +433,53 @@ button {
   header.app-header { flex-wrap: wrap; }
   .hello .button, .first-signal .button { padding-inline: 10px; overflow-wrap: anywhere; }
 }
+
+/* Keep the exact build and the optional comparison on opaque surfaces. */
+.build-actions, footer .public-page-share:not([hidden]) {
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  width: fit-content;
+  max-width: 100%;
+}
+.build-actions:not(:has([data-check-build]:not([hidden]))) { display: none; }
+.build-actions label { font-weight: 600; }
+.build-actions small { display: block; margin: 0 0 12px; }
+#expected-commit {
+  display: block;
+  margin: 6px 0;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px;
+  border: 1px solid var(--control);
+  font: 1rem ui-monospace, monospace;
+  background: var(--field);
+  color: var(--fg);
+}
+#expected-commit[aria-invalid] { border: 2px solid currentColor; }
+#build-proof .button:not([hidden]) {
+  font: 600 1rem system-ui;
+  cursor: pointer;
+  min-height: 48px;
+  margin: 0;
+}
+#build-proof [data-check-build][hidden] { display: none; }
+#build-proof .button[aria-busy] { cursor: progress; }
+#build-proof [role=status]:not(:empty) {
+  margin-top: 12px;
+  border-inline-start: 3px solid var(--highlight, currentColor);
+  padding-inline-start: 12px;
+}
+.motion-study summary { min-height: 44px; }
+.hello > div, .hello-controls > *, .hello-examples button, footer .public-page-share > * { min-width: 0; }
+.hello h1, .hello-controls, .hello .lede, .first-signal-card { overflow-wrap: anywhere; }
+main :focus-visible, footer :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+main :is(button, .button):focus-visible { outline-color: var(--fg); }
+@media (forced-colors: active) {
+  main :is(button, .button):focus-visible { outline-color: Highlight; }
+  main :is(button, .button) { border: 1px solid ButtonText; }
+}
+/* A narrow screen can scroll past the fixed, opt-in diagnostics launcher. */
+body:has(.performance-open) { padding-bottom: 72px; }
+body:has(.performance-open) :focus { scroll-margin-bottom: 72px; }
