@@ -387,7 +387,8 @@ button {
 .hello-preview[data-appearance=midnight] {background:#121c30; color:white}
 .hello-preview img {float:right; border-radius:12px; margin:0 0 8px 10px}
 .hello-preview h3 {margin:6px 0; font-size:clamp(23px,3vw,36px); line-height:1.1; color:inherit}
-.hello-preview p {margin:0; color:inherit}
+.hello-preview p {margin:0; color:inherit; white-space:pre-wrap}
+[data-draft-note]:empty, [data-hello-note]:empty {margin:0}
 .hello-save {display:flex; flex-wrap:wrap; gap:8px}
 .hello-save button {white-space:normal; min-height:44px}
 @media(max-width:700px) { .hello .try-link {grid-column:1/-1} }

@@ -2,13 +2,13 @@
 [Development commands and checked source map](ENGINEERING.md).
 
 
-MIT, independently deployable Hello World reference for App Composer. Configurable `config.json`; no database or user data. Use `pnpm install` and `pnpm dev` locally. Deployment proves `/build.json` exact source identity, not mere HTTP 200. Disposable reference is noindex. Retaining or publishing it requires a reviewed indexing policy.
+MIT, independently deployable Hello World reference for App Composer. Configurable `config.json`; no database. Drafts stay on the device. Use `pnpm install` and `pnpm dev` locally. Deployment proves `/build.json` exact source identity, not mere HTTP 200. Disposable reference is noindex. Retaining or publishing it requires a reviewed indexing policy.
 
 ## Try a greeting
 
 [<img src="public/brand/hello-icon-20261018-96.png" alt="Hello" width="36" height="36"> Open Hello in App Composer’s Get Ready journey](https://composer.loftwah.com/ready)
 
-[Try the editor](https://ready.loftwah.com/#hello-greeting). Choose Field notes or Night radio, edit the text and download `config.json`. **Open a saved config.json** loads a previous download in the browser. **Restore draft** undoes the last example, file import or reset.
+[Try the editor](https://ready.loftwah.com/#hello-greeting). Choose Field notes or Night radio, edit the text and download `config.json`. **Open a saved config.json** loads a previous download in the browser. **Save draft here** stores a copy in this browser and restores it on reload. Save again after editing. Anyone using this browser can read it. **Clear saved draft** removes the stored copy and keeps the current edits in the tab. **Restore draft** undoes the last example, file import or reset.
 
 ![Night radio in the Hello editor with its Midnight preview](docs/images/night-radio-preview.jpg)
 

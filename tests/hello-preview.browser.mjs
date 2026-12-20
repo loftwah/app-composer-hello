@@ -16,6 +16,7 @@ for (const [engine, width] of [
       isMobile: width < 500,
       hasTouch: width < 500,
     });
+    await page.setExtraHTTPHeaders({ "X-Composer-Verification": "1" });
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(origin);
@@ -113,6 +114,66 @@ for (const [engine, width] of [
     await page.locator("[data-undo-hello]").click();
     assert.equal(await greeting.inputValue(), "Night radio");
     assert(await page.locator("[data-undo-hello]").isHidden());
+    const key = "hello:draft:1:/";
+    const saved = () => page.evaluate((k) => localStorage.getItem(k), key);
+    const keep = page.locator("[data-keep-hello]");
+    const clear = page.locator("[data-clear-hello]");
+    const note = page.locator("[data-draft-note]");
+    assert.equal(await saved(), null);
+    await picker.setInputFiles(await file.path());
+    await page.getByText("Opened in this tab.", { exact: false }).waitFor();
+    const title = "A revised greeting";
+    const intro = "A new beginning.\n" + "W".repeat(100);
+    await greeting.fill(title);
+    await page.fill("[data-intro]", intro);
+    if (width === 1440) await page.click("#reader-theme");
+    await keep.focus();
+    await page.keyboard.press("Enter");
+    assert.deepEqual(JSON.parse(await saved()), { ...draft, title, intro });
+    await page.reload();
+    assert.equal(await greeting.inputValue(), title);
+    assert.equal(await page.inputValue("[data-intro]"), intro);
+    assert.equal(await page.inputValue("[data-appearance]"), draft.theme);
+    assert.equal(await page.textContent("h1"), live);
+    assert.equal(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth - innerWidth,
+      ),
+      0,
+    );
+    if (process.env.CAPTURE)
+      await page
+        .locator(".try-hello")
+        .screenshot({ path: process.env.CAPTURE + width + "saved.jpg" });
+    await page.locator('[data-example="midnight"]').click();
+    assert.match(await note.textContent(), /unsaved/);
+    await page.reload();
+    assert.equal(await greeting.inputValue(), title);
+    await clear.click();
+    assert.equal(await saved(), null);
+    assert.equal(await greeting.inputValue(), title);
+    await page.reload();
+    assert.equal(await greeting.inputValue(), live);
+    await page.evaluate((k) => localStorage.setItem(k, "{}"), key);
+    await page.reload();
+    assert.equal(await greeting.inputValue(), live);
+    assert.ok(await keep.isDisabled());
+    await clear.click();
+    assert.equal(await saved(), null);
+    await page.evaluate((k) => localStorage.setItem(k, "{}"), key);
+    await keep.click();
+    assert.match(await note.textContent(), /Another tab/);
+    assert.equal(await saved(), "{}");
+    await page.reload();
+    await clear.click();
+    await page.evaluate(() => {
+      Storage.prototype.setItem = () => {
+        throw new Error("denied");
+      };
+    });
+    await keep.click();
+    assert.match(await note.textContent(), /Couldn’t save/);
+    assert.ok(await save.isEnabled());
     // A cached page missing one editor control must still let readers check the build.
     await page.route(origin, async (route) => {
       const response = await route.fetch();

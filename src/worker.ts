@@ -122,10 +122,13 @@ const renderFirstSignal = (commit: string, title: string) => `
           <small>Local preview</small>
           <h3></h3><p></p>
         </div>
-        <p>Replace <code>config.json</code> in your own copy of Hello. Run <code>pnpm dev</code> and check the greeting at the local address. Your draft stays in this tab.</p>
+        <p>Replace <code>config.json</code> in your own copy of Hello. Run <code>pnpm dev</code> and check the greeting at the local address. Save a draft to reopen it in this browser. Anyone using this browser can read it.</p>
         <div class="hello-save"><button type="button" class="button" data-save-hello>Download config.json</button>
+        <button type="button" class="secondary" data-keep-hello>Save draft here</button>
+        <button type="button" class="secondary" data-clear-hello hidden>Clear saved draft</button>
         <button type="button" class="secondary" data-reset-hello>Reset</button>
         <button type="button" class="secondary" data-undo-hello hidden>Restore draft</button></div>
+        <p role="status" data-draft-note></p>
         <p role="status" data-hello-note></p>
       </div>
     </section>

@@ -70,12 +70,23 @@
     body: editor.querySelector(".hello-preview p"),
     note: editor.querySelector("[data-hello-note]"),
     save: editor.querySelector<HTMLButtonElement>("[data-save-hello]"),
+    keep: editor.querySelector<HTMLButtonElement>("[data-keep-hello]"),
+    clear: editor.querySelector<HTMLButtonElement>("[data-clear-hello]"),
+    draftNote: editor.querySelector<HTMLElement>("[data-draft-note]"),
     open: editor.querySelector<HTMLInputElement>("[data-open-hello]"),
     undo: editor.querySelector<HTMLButtonElement>("[data-undo-hello]"),
     reset: editor.querySelector("[data-reset-hello]"),
     link: document.querySelector<HTMLAnchorElement>(".try-link"),
   };
   if (!complete(ui)) return;
+  const key = "hello:draft:1:" + location.pathname;
+  let saved: string | null = null;
+  let readable = true;
+  const config = () => ({
+    title: ui.greeting.value.trim(),
+    intro: ui.intro.value,
+    theme: ui.theme.value,
+  });
   const refresh = () => {
     const title = ui.greeting.value.trim();
     ui.preview.dataset.appearance = ui.theme.value;
@@ -85,6 +96,15 @@
       ? ""
       : "Enter a greeting to download your file.";
     ui.save.disabled = !title;
+    ui.keep.disabled = !title || !readable;
+    if (saved !== null && readable) {
+      const message =
+        JSON.stringify(config()) === saved
+          ? "Draft saved in this browser."
+          : "You have unsaved changes. Save again to replace the draft in this browser.";
+      if (ui.draftNote.textContent !== message)
+        ui.draftNote.textContent = message;
+    }
   };
   const defaultTheme = ui.theme.options[1]?.defaultSelected
     ? "midnight"
@@ -132,6 +152,75 @@
   }
   const fits = (value: unknown, limit: number) =>
     typeof value === "string" && value.length <= limit;
+  const parse = (text: string) => {
+    if (text.length > 8192) throw Error();
+    const draft = JSON.parse(text);
+    if (
+      !fits(draft.title, ui.greeting.maxLength) ||
+      !draft.title.trim() ||
+      /[\r\n]/.test(draft.title) ||
+      !fits(draft.intro, ui.intro.maxLength) ||
+      !["midnight", "daylight"].includes(draft.theme) ||
+      Object.keys(draft).length !== 3
+    )
+      throw Error();
+    return draft as { title: string; intro: string; theme: string };
+  };
+  try {
+    saved = localStorage.getItem(key);
+    if (saved !== null) {
+      ui.clear.hidden = false;
+      const draft = parse(saved);
+      ui.greeting.value = draft.title;
+      ui.intro.value = draft.intro;
+      ui.theme.value = draft.theme;
+    }
+  } catch {
+    readable = false;
+    ui.draftNote.textContent =
+      saved === null
+        ? "Browser storage is unavailable. Download the file to keep your draft."
+        : "Couldn’t open this browser’s draft. Clear it to save a new one.";
+  }
+  const currentCopy = () => {
+    if (localStorage.getItem(key) === saved) return true;
+    ui.draftNote.textContent =
+      "Another tab changed the saved draft. Download your edits before reloading.";
+    readable = false;
+    ui.keep.disabled = ui.clear.disabled = true;
+    return false;
+  };
+  ui.keep.addEventListener("click", () => {
+    const draft = config();
+    if (!draft.title || !readable) return;
+    try {
+      if (!currentCopy()) return;
+      const text = JSON.stringify(draft);
+      localStorage.setItem(key, text);
+      saved = text;
+      ui.clear.hidden = false;
+      refresh();
+    } catch {
+      ui.draftNote.textContent =
+        "Couldn’t save these edits in this browser. Download the file to keep them.";
+    }
+  });
+  ui.clear.addEventListener("click", () => {
+    try {
+      if (!currentCopy()) return;
+      localStorage.removeItem(key);
+      saved = null;
+      readable = true;
+      ui.clear.hidden = true;
+      refresh();
+      ui.draftNote.textContent =
+        "Saved draft cleared. Your edits are still in this tab.";
+      ui.greeting.focus();
+    } catch {
+      ui.draftNote.textContent =
+        "Couldn’t clear the saved draft. Check browser storage permissions.";
+    }
+  });
   ui.open.addEventListener("change", async () => {
     const file = ui.open.files?.[0];
     if (!file) return;
@@ -139,17 +228,8 @@
     ui.open.value = "";
     try {
       if (file.size > 8192) throw Error();
-      const draft = JSON.parse(await file.text());
+      const draft = parse(await file.text());
       if (current !== revision) return;
-      if (
-        !fits(draft.title, ui.greeting.maxLength) ||
-        !draft.title.trim() ||
-        /[\r\n]/.test(draft.title) ||
-        !fits(draft.intro, ui.intro.maxLength) ||
-        !["midnight", "daylight"].includes(draft.theme) ||
-        Object.keys(draft).length !== 3
-      )
-        throw Error();
       apply(draft.title, draft.intro, draft.theme);
       ui.note.textContent = "Opened in this tab. The build is unchanged.";
     } catch {
@@ -163,13 +243,9 @@
     ui.greeting.focus();
   });
   ui.save.addEventListener("click", () => {
-    const config = {
-      title: ui.greeting.value.trim(),
-      intro: ui.intro.value,
-      theme: ui.theme.value,
-    };
-    if (!config.title) return;
-    const file = new Blob([JSON.stringify(config, null, 2) + "\n"], {
+    const draft = config();
+    if (!draft.title) return;
+    const file = new Blob([JSON.stringify(draft, null, 2) + "\n"], {
       type: "application/json",
     });
     const download = document.createElement("a");
