@@ -33,3 +33,5 @@ node tests/hello-build.browser.mjs https://ready.loftwah.com
 ```
 
 Browser emulation covers layout and input paths. It cannot establish physical device behaviour, assistive technology speech or a new customer deployment.
+
+See [comparison with the expected release](expected/README.md) for the follow-up checks and measurements.

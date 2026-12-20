@@ -1,0 +1,506 @@
+[
+  {
+    "sha": "162f234a2a6683a520498dc1177cab9fb1195c5b",
+    "width": 1440,
+    "perf": [
+      [
+        16.699999999999818,
+        16.700000000000273,
+        0
+      ],
+      [
+        16.699999999999818,
+        16.700000000000273,
+        0
+      ],
+      [
+        16.699999999999818,
+        16.700000000000728,
+        0
+      ]
+    ],
+    "entry": [],
+    "report": [],
+    "errors": [],
+    "dark": [
+      {
+        "sel": ".hello .button",
+        "color": "rgb(23, 24, 27)",
+        "font": "16px",
+        "render": "none",
+        "min": 5.61
+      },
+      {
+        "sel": ".note",
+        "color": "rgb(175, 179, 187)",
+        "font": "14px",
+        "render": "none",
+        "min": 8.63
+      },
+      {
+        "sel": "[data-open-apps]",
+        "color": "rgb(242, 243, 245)",
+        "font": "15px",
+        "render": "none",
+        "min": 13.81
+      },
+      {
+        "sel": ".hello-preview h3",
+        "color": "rgb(255, 255, 255)",
+        "font": "36px",
+        "render": "none",
+        "min": 17.01
+      },
+      {
+        "sel": "[data-save-hello]",
+        "color": "rgb(23, 24, 27)",
+        "font": "16px",
+        "render": "none",
+        "min": 5.61
+      },
+      {
+        "sel": "[data-keep-hello]",
+        "color": "rgb(242, 243, 245)",
+        "font": "16px",
+        "render": "none",
+        "min": 14.86
+      },
+      {
+        "sel": "#build-proof h3",
+        "color": "rgb(162, 204, 255)",
+        "font": "18.72px",
+        "render": "none",
+        "min": 9.02
+      },
+      {
+        "sel": "[data-check-build]",
+        "color": "rgb(23, 24, 27)",
+        "font": "16px",
+        "render": "none",
+        "min": 5.61
+      },
+      {
+        "sel": "[data-page-copy]",
+        "color": "rgb(175, 179, 187)",
+        "font": "14px",
+        "render": "none",
+        "min": 7.4
+      },
+      {
+        "sel": "#app-navigation-title",
+        "color": "rgb(182, 183, 190)",
+        "font": "13px",
+        "render": "none",
+        "min": 8.35
+      }
+    ],
+    "light": [
+      {
+        "sel": ".hello .button",
+        "color": "rgb(23, 24, 27)",
+        "font": "16px",
+        "render": "none",
+        "min": 5.61
+      },
+      {
+        "sel": ".note",
+        "color": "rgb(92, 97, 106)",
+        "font": "14px",
+        "render": "none",
+        "min": 5.91
+      },
+      {
+        "sel": "[data-open-apps]",
+        "color": "rgb(34, 37, 43)",
+        "font": "15px",
+        "render": "none",
+        "min": 13.72
+      },
+      {
+        "sel": ".hello-preview h3",
+        "color": "rgb(255, 255, 255)",
+        "font": "36px",
+        "render": "none",
+        "min": 17.01
+      },
+      {
+        "sel": "[data-save-hello]",
+        "color": "rgb(23, 24, 27)",
+        "font": "16px",
+        "render": "none",
+        "min": 5.61
+      },
+      {
+        "sel": "[data-keep-hello]",
+        "color": "rgb(34, 37, 43)",
+        "font": "16px",
+        "render": "none",
+        "min": 15.36
+      },
+      {
+        "sel": "#build-proof h3",
+        "color": "rgb(34, 86, 160)",
+        "font": "18.72px",
+        "render": "none",
+        "min": 7.22
+      },
+      {
+        "sel": "[data-check-build]",
+        "color": "rgb(23, 24, 27)",
+        "font": "16px",
+        "render": "none",
+        "min": 5.61
+      },
+      {
+        "sel": "[data-page-copy]",
+        "color": "rgb(92, 97, 106)",
+        "font": "14px",
+        "render": "none",
+        "min": 5.6
+      },
+      {
+        "sel": "#app-navigation-title",
+        "color": "rgb(91, 94, 100)",
+        "font": "13px",
+        "render": "none",
+        "min": 6.5
+      }
+    ]
+  },
+  {
+    "sha": "162f234a2a6683a520498dc1177cab9fb1195c5b",
+    "width": 390,
+    "perf": [
+      [
+        15,
+        20,
+        0
+      ],
+      [
+        15,
+        18,
+        0
+      ],
+      [
+        15,
+        27,
+        0
+      ]
+    ],
+    "entry": [],
+    "report": [],
+    "errors": [],
+    "dark": [
+      {
+        "sel": ".hello .button",
+        "color": "rgb(23, 24, 27)",
+        "font": "16px",
+        "render": "none",
+        "min": 5.61
+      },
+      {
+        "sel": ".note",
+        "color": "rgb(175, 179, 187)",
+        "font": "14px",
+        "render": "none",
+        "min": 8.14
+      },
+      {
+        "sel": "[data-open-apps]",
+        "color": "rgb(242, 243, 245)",
+        "font": "15px",
+        "render": "none",
+        "min": 13.81
+      },
+      {
+        "sel": ".hello-preview h3",
+        "color": "rgb(255, 255, 255)",
+        "font": "23px",
+        "render": "none",
+        "min": 5.77
+      },
+      {
+        "sel": "[data-save-hello]",
+        "color": "rgb(23, 24, 27)",
+        "font": "16px",
+        "render": "none",
+        "min": 5.61
+      },
+      {
+        "sel": "[data-keep-hello]",
+        "color": "rgb(242, 243, 245)",
+        "font": "16px",
+        "render": "none",
+        "min": 14.86
+      },
+      {
+        "sel": "#build-proof h3",
+        "color": "rgb(162, 204, 255)",
+        "font": "18.719999px",
+        "render": "none",
+        "min": 9.02
+      },
+      {
+        "sel": "[data-check-build]",
+        "color": "rgb(23, 24, 27)",
+        "font": "16px",
+        "render": "none",
+        "min": 5.61
+      },
+      {
+        "sel": "[data-page-copy]",
+        "color": "rgb(175, 179, 187)",
+        "font": "14px",
+        "render": "none",
+        "min": 7.29
+      },
+      {
+        "sel": "#app-navigation-title",
+        "color": "rgb(182, 183, 190)",
+        "font": "13px",
+        "render": "none",
+        "min": 8.35
+      }
+    ],
+    "light": [
+      {
+        "sel": ".hello .button",
+        "color": "rgb(23, 24, 27)",
+        "font": "16px",
+        "render": "none",
+        "min": 5.61
+      },
+      {
+        "sel": ".note",
+        "color": "rgb(92, 97, 106)",
+        "font": "14px",
+        "render": "none",
+        "min": 5.71
+      },
+      {
+        "sel": "[data-open-apps]",
+        "color": "rgb(34, 37, 43)",
+        "font": "15px",
+        "render": "none",
+        "min": 13.72
+      },
+      {
+        "sel": ".hello-preview h3",
+        "color": "rgb(255, 255, 255)",
+        "font": "23px",
+        "render": "none",
+        "min": 5.77
+      },
+      {
+        "sel": "[data-save-hello]",
+        "color": "rgb(23, 24, 27)",
+        "font": "16px",
+        "render": "none",
+        "min": 5.61
+      },
+      {
+        "sel": "[data-keep-hello]",
+        "color": "rgb(34, 37, 43)",
+        "font": "16px",
+        "render": "none",
+        "min": 15.36
+      },
+      {
+        "sel": "#build-proof h3",
+        "color": "rgb(34, 86, 160)",
+        "font": "18.719999px",
+        "render": "none",
+        "min": 7.22
+      },
+      {
+        "sel": "[data-check-build]",
+        "color": "rgb(23, 24, 27)",
+        "font": "16px",
+        "render": "none",
+        "min": 5.61
+      },
+      {
+        "sel": "[data-page-copy]",
+        "color": "rgb(92, 97, 106)",
+        "font": "14px",
+        "render": "none",
+        "min": 5.56
+      },
+      {
+        "sel": "#app-navigation-title",
+        "color": "rgb(91, 94, 100)",
+        "font": "13px",
+        "render": "none",
+        "min": 6.5
+      }
+    ]
+  },
+  {
+    "sha": "162f234a2a6683a520498dc1177cab9fb1195c5b",
+    "width": 320,
+    "perf": [
+      [
+        16.699999999999818,
+        16.800000000000182,
+        0
+      ],
+      [
+        16.699999999999818,
+        16.700000000000728,
+        0
+      ],
+      [
+        16.699999999999818,
+        16.800000000000182,
+        0
+      ]
+    ],
+    "entry": [],
+    "report": [],
+    "errors": [],
+    "dark": [
+      {
+        "sel": ".hello .button",
+        "color": "rgb(23, 24, 27)",
+        "font": "16px",
+        "render": "none",
+        "min": 5.61
+      },
+      {
+        "sel": ".note",
+        "color": "rgb(175, 179, 187)",
+        "font": "14px",
+        "render": "none",
+        "min": 8.38
+      },
+      {
+        "sel": "[data-open-apps]",
+        "color": "rgb(242, 243, 245)",
+        "font": "15px",
+        "render": "none",
+        "min": 13.81
+      },
+      {
+        "sel": ".hello-preview h3",
+        "color": "rgb(255, 255, 255)",
+        "font": "23px",
+        "render": "none",
+        "min": 4.25
+      },
+      {
+        "sel": "[data-save-hello]",
+        "color": "rgb(23, 24, 27)",
+        "font": "16px",
+        "render": "none",
+        "min": 5.61
+      },
+      {
+        "sel": "[data-keep-hello]",
+        "color": "rgb(242, 243, 245)",
+        "font": "16px",
+        "render": "none",
+        "min": 14.86
+      },
+      {
+        "sel": "#build-proof h3",
+        "color": "rgb(162, 204, 255)",
+        "font": "18.72px",
+        "render": "none",
+        "min": 9.02
+      },
+      {
+        "sel": "[data-check-build]",
+        "color": "rgb(23, 24, 27)",
+        "font": "16px",
+        "render": "none",
+        "min": 5.61
+      },
+      {
+        "sel": "[data-page-copy]",
+        "color": "rgb(175, 179, 187)",
+        "font": "14px",
+        "render": "none",
+        "min": 7.4
+      },
+      {
+        "sel": "#app-navigation-title",
+        "color": "rgb(182, 183, 190)",
+        "font": "13px",
+        "render": "none",
+        "min": 8.35
+      }
+    ],
+    "light": [
+      {
+        "sel": ".hello .button",
+        "color": "rgb(23, 24, 27)",
+        "font": "16px",
+        "render": "none",
+        "min": 5.61
+      },
+      {
+        "sel": ".note",
+        "color": "rgb(92, 97, 106)",
+        "font": "14px",
+        "render": "none",
+        "min": 5.81
+      },
+      {
+        "sel": "[data-open-apps]",
+        "color": "rgb(34, 37, 43)",
+        "font": "15px",
+        "render": "none",
+        "min": 13.72
+      },
+      {
+        "sel": ".hello-preview h3",
+        "color": "rgb(255, 255, 255)",
+        "font": "23px",
+        "render": "none",
+        "min": 6.18
+      },
+      {
+        "sel": "[data-save-hello]",
+        "color": "rgb(23, 24, 27)",
+        "font": "16px",
+        "render": "none",
+        "min": 5.61
+      },
+      {
+        "sel": "[data-keep-hello]",
+        "color": "rgb(34, 37, 43)",
+        "font": "16px",
+        "render": "none",
+        "min": 15.36
+      },
+      {
+        "sel": "#build-proof h3",
+        "color": "rgb(34, 86, 160)",
+        "font": "18.72px",
+        "render": "none",
+        "min": 7.22
+      },
+      {
+        "sel": "[data-check-build]",
+        "color": "rgb(23, 24, 27)",
+        "font": "16px",
+        "render": "none",
+        "min": 5.61
+      },
+      {
+        "sel": "[data-page-copy]",
+        "color": "rgb(92, 97, 106)",
+        "font": "14px",
+        "render": "none",
+        "min": 5.6
+      },
+      {
+        "sel": "#app-navigation-title",
+        "color": "rgb(91, 94, 100)",
+        "font": "13px",
+        "render": "none",
+        "min": 6.5
+      }
+    ]
+  }
+]

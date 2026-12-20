@@ -1,0 +1,394 @@
+[
+  {
+    "current": "162f234a2a6683a520498dc1177cab9fb1195c5b",
+    "width": 1440,
+    "theme": "dark",
+    "checks": [
+      {
+        "sel": "[data-open-apps]",
+        "color": "rgb(242, 243, 245)",
+        "font": "15px",
+        "render": "none",
+        "min": 13.81
+      },
+      {
+        "sel": "#commit-help",
+        "color": "rgb(242, 243, 245)",
+        "font": "13.3333px",
+        "render": "none",
+        "min": 13.8
+      },
+      {
+        "sel": "[data-release-compare] label",
+        "color": "rgb(242, 243, 245)",
+        "font": "16px",
+        "render": "none",
+        "min": 13.8
+      },
+      {
+        "sel": "[data-page-commit]",
+        "color": "rgb(242, 243, 245)",
+        "font": "14px",
+        "render": "none",
+        "min": 14.86
+      },
+      {
+        "sel": "[data-build-result]",
+        "color": "rgb(242, 243, 245)",
+        "font": "16px",
+        "render": "none",
+        "min": 13.52
+      },
+      {
+        "sel": "[data-check-build]",
+        "color": "rgb(23, 24, 27)",
+        "font": "16px",
+        "render": "none",
+        "min": 5.61
+      },
+      {
+        "sel": ".first-signal-actions a[download]",
+        "color": "rgb(242, 243, 245)",
+        "font": "16px",
+        "render": "none",
+        "min": 13.8
+      }
+    ],
+    "over": [
+      [
+        "h1",
+        {
+          "sel": ".performance-open",
+          "color": "rgb(242, 243, 245)",
+          "font": "14px",
+          "render": "none",
+          "min": 13.81
+        }
+      ],
+      [
+        ".hello-preview",
+        {
+          "sel": ".performance-open",
+          "color": "rgb(242, 243, 245)",
+          "font": "14px",
+          "render": "none",
+          "min": 13.81
+        }
+      ],
+      [
+        "#build-proof",
+        {
+          "sel": ".performance-open",
+          "color": "rgb(242, 243, 245)",
+          "font": "14px",
+          "render": "none",
+          "min": 13.81
+        }
+      ],
+      [
+        "footer",
+        {
+          "sel": ".performance-open",
+          "color": "rgb(242, 243, 245)",
+          "font": "14px",
+          "render": "none",
+          "min": 13.81
+        }
+      ]
+    ]
+  },
+  {
+    "current": "162f234a2a6683a520498dc1177cab9fb1195c5b",
+    "width": 1440,
+    "theme": "light",
+    "checks": [
+      {
+        "sel": "[data-open-apps]",
+        "color": "rgb(34, 37, 43)",
+        "font": "15px",
+        "render": "none",
+        "min": 13.72
+      },
+      {
+        "sel": "#commit-help",
+        "color": "rgb(34, 37, 43)",
+        "font": "13.3333px",
+        "render": "none",
+        "min": 13.84
+      },
+      {
+        "sel": "[data-release-compare] label",
+        "color": "rgb(34, 37, 43)",
+        "font": "16px",
+        "render": "none",
+        "min": 13.84
+      },
+      {
+        "sel": "[data-page-commit]",
+        "color": "rgb(34, 37, 43)",
+        "font": "14px",
+        "render": "none",
+        "min": 15.36
+      },
+      {
+        "sel": "[data-build-result]",
+        "color": "rgb(34, 37, 43)",
+        "font": "16px",
+        "render": "none",
+        "min": 15.36
+      },
+      {
+        "sel": "[data-check-build]",
+        "color": "rgb(23, 24, 27)",
+        "font": "16px",
+        "render": "none",
+        "min": 5.61
+      },
+      {
+        "sel": ".first-signal-actions a[download]",
+        "color": "rgb(34, 37, 43)",
+        "font": "16px",
+        "render": "none",
+        "min": 13.84
+      }
+    ],
+    "over": [
+      [
+        "h1",
+        {
+          "sel": ".performance-open",
+          "color": "rgb(34, 37, 43)",
+          "font": "14px",
+          "render": "none",
+          "min": 13.72
+        }
+      ],
+      [
+        ".hello-preview",
+        {
+          "sel": ".performance-open",
+          "color": "rgb(34, 37, 43)",
+          "font": "14px",
+          "render": "none",
+          "min": 13.72
+        }
+      ],
+      [
+        "#build-proof",
+        {
+          "sel": ".performance-open",
+          "color": "rgb(34, 37, 43)",
+          "font": "14px",
+          "render": "none",
+          "min": 13.72
+        }
+      ],
+      [
+        "footer",
+        {
+          "sel": ".performance-open",
+          "color": "rgb(34, 37, 43)",
+          "font": "14px",
+          "render": "none",
+          "min": 13.72
+        }
+      ]
+    ]
+  },
+  {
+    "current": "162f234a2a6683a520498dc1177cab9fb1195c5b",
+    "width": 320,
+    "theme": "dark",
+    "checks": [
+      {
+        "sel": "[data-open-apps]",
+        "color": "rgb(242, 243, 245)",
+        "font": "15px",
+        "render": "none",
+        "min": 13.81
+      },
+      {
+        "sel": "#commit-help",
+        "color": "rgb(242, 243, 245)",
+        "font": "13.3333px",
+        "render": "none",
+        "min": 13.8
+      },
+      {
+        "sel": "[data-release-compare] label",
+        "color": "rgb(242, 243, 245)",
+        "font": "16px",
+        "render": "none",
+        "min": 13.8
+      },
+      {
+        "sel": "[data-page-commit]",
+        "color": "rgb(242, 243, 245)",
+        "font": "14px",
+        "render": "none",
+        "min": 14.86
+      },
+      {
+        "sel": "[data-build-result]",
+        "color": "rgb(242, 243, 245)",
+        "font": "16px",
+        "render": "none",
+        "min": 13.52
+      },
+      {
+        "sel": "[data-check-build]",
+        "color": "rgb(23, 24, 27)",
+        "font": "16px",
+        "render": "none",
+        "min": 5.61
+      },
+      {
+        "sel": ".first-signal-actions a[download]",
+        "color": "rgb(242, 243, 245)",
+        "font": "16px",
+        "render": "none",
+        "min": 13.8
+      }
+    ],
+    "over": [
+      [
+        "h1",
+        {
+          "sel": ".performance-open",
+          "color": "rgb(242, 243, 245)",
+          "font": "14px",
+          "render": "none",
+          "min": 13.81
+        }
+      ],
+      [
+        ".hello-preview",
+        {
+          "sel": ".performance-open",
+          "color": "rgb(242, 243, 245)",
+          "font": "14px",
+          "render": "none",
+          "min": 13.81
+        }
+      ],
+      [
+        "#build-proof",
+        {
+          "sel": ".performance-open",
+          "color": "rgb(242, 243, 245)",
+          "font": "14px",
+          "render": "none",
+          "min": 13.81
+        }
+      ],
+      [
+        "footer",
+        {
+          "sel": ".performance-open",
+          "color": "rgb(242, 243, 245)",
+          "font": "14px",
+          "render": "none",
+          "min": 13.81
+        }
+      ]
+    ]
+  },
+  {
+    "current": "162f234a2a6683a520498dc1177cab9fb1195c5b",
+    "width": 320,
+    "theme": "light",
+    "checks": [
+      {
+        "sel": "[data-open-apps]",
+        "color": "rgb(34, 37, 43)",
+        "font": "15px",
+        "render": "none",
+        "min": 13.72
+      },
+      {
+        "sel": "#commit-help",
+        "color": "rgb(34, 37, 43)",
+        "font": "13.3333px",
+        "render": "none",
+        "min": 13.84
+      },
+      {
+        "sel": "[data-release-compare] label",
+        "color": "rgb(34, 37, 43)",
+        "font": "16px",
+        "render": "none",
+        "min": 13.84
+      },
+      {
+        "sel": "[data-page-commit]",
+        "color": "rgb(34, 37, 43)",
+        "font": "14px",
+        "render": "none",
+        "min": 15.36
+      },
+      {
+        "sel": "[data-build-result]",
+        "color": "rgb(34, 37, 43)",
+        "font": "16px",
+        "render": "none",
+        "min": 15.36
+      },
+      {
+        "sel": "[data-check-build]",
+        "color": "rgb(23, 24, 27)",
+        "font": "16px",
+        "render": "none",
+        "min": 5.61
+      },
+      {
+        "sel": ".first-signal-actions a[download]",
+        "color": "rgb(34, 37, 43)",
+        "font": "16px",
+        "render": "none",
+        "min": 13.84
+      }
+    ],
+    "over": [
+      [
+        "h1",
+        {
+          "sel": ".performance-open",
+          "color": "rgb(34, 37, 43)",
+          "font": "14px",
+          "render": "none",
+          "min": 13.72
+        }
+      ],
+      [
+        ".hello-preview",
+        {
+          "sel": ".performance-open",
+          "color": "rgb(34, 37, 43)",
+          "font": "14px",
+          "render": "none",
+          "min": 13.72
+        }
+      ],
+      [
+        "#build-proof",
+        {
+          "sel": ".performance-open",
+          "color": "rgb(34, 37, 43)",
+          "font": "14px",
+          "render": "none",
+          "min": 13.72
+        }
+      ],
+      [
+        "footer",
+        {
+          "sel": ".performance-open",
+          "color": "rgb(34, 37, 43)",
+          "font": "14px",
+          "render": "none",
+          "min": 13.72
+        }
+      ]
+    ]
+  }
+]
