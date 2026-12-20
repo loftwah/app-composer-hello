@@ -58,6 +58,14 @@ for (const [engine, width] of [
     );
     await page.locator("[data-reset-hello]").click();
     assert.equal(await greeting.inputValue(), live);
+    await page.locator("[data-undo-hello]").click();
+    assert.equal(await greeting.inputValue(), draft.title);
+    assert.equal(await page.locator("[data-intro]").inputValue(), draft.intro);
+    assert.equal(
+      await page.locator("select[data-appearance]").inputValue(),
+      draft.theme,
+    );
+    assert(await greeting.evaluate((el) => document.activeElement === el));
     for (const [theme, title] of [
       ["daylight", "Field notes"],
       ["midnight", "Night radio"],
@@ -105,6 +113,22 @@ for (const [engine, width] of [
     await page.locator("[data-undo-hello]").click();
     assert.equal(await greeting.inputValue(), "Night radio");
     assert(await page.locator("[data-undo-hello]").isHidden());
+    // A cached page missing one editor control must still let readers check the build.
+    await page.route(origin, async (route) => {
+      const response = await route.fetch();
+      const body = (await response.text()).replace(
+        "data-undo-hello",
+        "data-old-undo",
+      );
+      await route.fulfill({ response, body });
+    });
+    await page.goto(origin);
+    assert(await page.locator(".try-hello").isHidden());
+    assert(await page.locator(".try-link").isHidden());
+    await page.locator("[data-check-build]").click({ timeout: 5000 });
+    await page
+      .getByRole("button", { name: "Check again" })
+      .waitFor({ timeout: 5000 });
     assert.deepEqual(errors, []);
     console.log(width, "preview, validation, JSON round trip and reset passed");
   } finally {

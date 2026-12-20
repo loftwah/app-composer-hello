@@ -2,29 +2,29 @@
 (() => {
   const theme = document.querySelector<HTMLButtonElement>("#reader-theme");
   if (!theme) return;
-  const app = document.documentElement.dataset.app;
-  const key = app + ":reader-theme";
-  function themeLabel() {
-    if (!theme) return;
-    const control = theme;
-    const dark = document.documentElement.dataset.theme !== "light";
-    control.setAttribute("aria-label", "Dark theme");
-    control.setAttribute("aria-pressed", String(dark));
-    control.title = dark ? "Switch to light theme" : "Switch to dark theme";
+  const root = document.documentElement;
+  const key = root.dataset.app + ":reader-theme";
+  // Preferences still work for this page when storage is unavailable.
+  function remember(key: string, value: string) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {}
   }
+  const themeLabel = () => {
+    const dark = root.dataset.theme !== "light";
+    theme.setAttribute("aria-label", "Dark theme");
+    theme.setAttribute("aria-pressed", String(dark));
+    theme.title = dark ? "Switch to light theme" : "Switch to dark theme";
+  };
   try {
     const saved = localStorage.getItem(key);
-    if (saved === "light" || saved === "dark")
-      document.documentElement.dataset.theme = saved;
+    if (saved === "light" || saved === "dark") root.dataset.theme = saved;
   } catch {}
   themeLabel();
   theme.addEventListener("click", () => {
-    const next =
-      document.documentElement.dataset.theme === "light" ? "dark" : "light";
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem(key, next);
-    } catch {}
+    const next = root.dataset.theme === "light" ? "dark" : "light";
+    root.dataset.theme = next;
+    remember(key, next);
     themeLabel();
   });
 
@@ -34,10 +34,7 @@
   if (solidControl) {
     const storageKey = "hello:first-signal-solid";
     const setSolid = (solid: boolean) => {
-      document.documentElement.toggleAttribute(
-        "data-first-signal-solid",
-        solid,
-      );
+      root.toggleAttribute("data-first-signal-solid", solid);
       solidControl.setAttribute("aria-pressed", String(solid));
     };
     try {
@@ -49,11 +46,7 @@
     solidControl.addEventListener("click", () => {
       const solid = solidControl.getAttribute("aria-pressed") !== "true";
       setSolid(solid);
-      try {
-        localStorage.setItem(storageKey, String(solid));
-      } catch {
-        // Keep the selected appearance on this page.
-      }
+      remember(storageKey, String(solid));
     });
   }
 })();
@@ -62,111 +55,118 @@
 (() => {
   const editor = document.querySelector<HTMLElement>(".try-hello");
   if (!editor) return;
-  const greeting = editor.querySelector<HTMLInputElement>("[data-greeting]")!;
-  const intro = editor.querySelector<HTMLTextAreaElement>("[data-intro]")!;
-  const theme = editor.querySelector<HTMLSelectElement>("[data-appearance]")!;
-  const preview = editor.querySelector<HTMLElement>(".hello-preview")!;
-  const note = editor.querySelector<HTMLElement>("[data-hello-note]")!;
-  const save = editor.querySelector<HTMLButtonElement>("[data-save-hello]")!;
-  const link = document.querySelector<HTMLAnchorElement>(".try-link")!;
-  const refresh = () => {
-    const title = greeting.value.trim();
-    preview.dataset.appearance = theme.value;
-    preview.querySelector("h3")!.textContent = title || "Your greeting";
-    preview.querySelector("p")!.textContent = intro.value;
-    note.textContent = title ? "" : "Enter a greeting to download your file.";
-    save.disabled = !title;
+  // Only expose the editor when every part exists, including on cached pages.
+  function complete<T extends Record<string, Element | null>>(
+    items: T,
+  ): items is { [K in keyof T]: NonNullable<T[K]> } {
+    return Object.values(items).every(Boolean);
+  }
+  const ui = {
+    greeting: editor.querySelector<HTMLInputElement>("[data-greeting]"),
+    intro: editor.querySelector<HTMLTextAreaElement>("[data-intro]"),
+    theme: editor.querySelector<HTMLSelectElement>("[data-appearance]"),
+    preview: editor.querySelector<HTMLElement>(".hello-preview"),
+    heading: editor.querySelector(".hello-preview h3"),
+    body: editor.querySelector(".hello-preview p"),
+    note: editor.querySelector("[data-hello-note]"),
+    save: editor.querySelector<HTMLButtonElement>("[data-save-hello]"),
+    open: editor.querySelector<HTMLInputElement>("[data-open-hello]"),
+    undo: editor.querySelector<HTMLButtonElement>("[data-undo-hello]"),
+    reset: editor.querySelector("[data-reset-hello]"),
+    link: document.querySelector<HTMLAnchorElement>(".try-link"),
   };
-  const open = editor.querySelector<HTMLInputElement>("[data-open-hello]")!;
-  const undo = editor.querySelector<HTMLButtonElement>("[data-undo-hello]")!;
+  if (!complete(ui)) return;
+  const refresh = () => {
+    const title = ui.greeting.value.trim();
+    ui.preview.dataset.appearance = ui.theme.value;
+    ui.heading.textContent = title || "Your greeting";
+    ui.body.textContent = ui.intro.value;
+    ui.note.textContent = title
+      ? ""
+      : "Enter a greeting to download your file.";
+    ui.save.disabled = !title;
+  };
+  const defaultTheme = ui.theme.options[1]?.defaultSelected
+    ? "midnight"
+    : "daylight";
   let previous: [string, string, string] | undefined;
   let revision = 0;
   editor.addEventListener("input", (event) => {
-    if (event.target !== open) {
+    if (event.target !== ui.open) {
       revision++;
       refresh();
     }
   });
   const apply = (title: string, description: string, appearance: string) => {
     revision++;
-    previous = [greeting.value, intro.value, theme.value];
-    undo.hidden = false;
-    greeting.value = title;
-    intro.value = description;
-    theme.value = appearance;
+    previous = [ui.greeting.value, ui.intro.value, ui.theme.value];
+    ui.undo.hidden = false;
+    ui.greeting.value = title;
+    ui.intro.value = description;
+    ui.theme.value = appearance;
     refresh();
-    note.textContent = title + " is ready to edit.";
   };
-  undo.addEventListener("click", () => {
+  ui.undo.addEventListener("click", () => {
     if (!previous) return;
     apply(...previous);
-    undo.hidden = true;
+    ui.undo.hidden = true;
     previous = undefined;
-    refresh();
-    greeting.focus();
+    ui.greeting.focus();
   });
-  editor
-    .querySelectorAll<HTMLButtonElement>("[data-example]")
-    .forEach((button) => {
-      button.addEventListener("click", () => {
-        if (button.dataset.example === "daylight") {
-          apply(
-            "Field notes",
-            "A sketchbook of the plants and birds along the creek.",
-            "daylight",
-          );
-        } else {
-          apply(
-            "Night radio",
-            "A late set of instrumentals for the last train home.",
-            "midnight",
-          );
-        }
-      });
+  for (const button of editor.querySelectorAll("[data-example]")) {
+    button.addEventListener("click", () => {
+      if (button.getAttribute("data-example") === "daylight")
+        apply(
+          "Field notes",
+          "A sketchbook of the plants and birds along the creek.",
+          "daylight",
+        );
+      else
+        apply(
+          "Night radio",
+          "A late set of instrumentals for the last train home.",
+          "midnight",
+        );
+      ui.note.textContent = ui.greeting.value + " is ready to edit.";
     });
-  open.addEventListener("change", async () => {
-    const file = open.files?.[0];
+  }
+  const fits = (value: unknown, limit: number) =>
+    typeof value === "string" && value.length <= limit;
+  ui.open.addEventListener("change", async () => {
+    const file = ui.open.files?.[0];
     if (!file) return;
     const current = ++revision;
-    open.value = "";
+    ui.open.value = "";
     try {
       if (file.size > 8192) throw Error();
       const draft = JSON.parse(await file.text());
       if (current !== revision) return;
       if (
-        typeof draft?.title !== "string" ||
+        !fits(draft.title, ui.greeting.maxLength) ||
         !draft.title.trim() ||
-        draft.title.length > greeting.maxLength ||
         /[\r\n]/.test(draft.title) ||
-        typeof draft.intro !== "string" ||
-        draft.intro.length > intro.maxLength ||
-        (draft.theme !== "midnight" && draft.theme !== "daylight") ||
+        !fits(draft.intro, ui.intro.maxLength) ||
+        !["midnight", "daylight"].includes(draft.theme) ||
         Object.keys(draft).length !== 3
       )
         throw Error();
       apply(draft.title, draft.intro, draft.theme);
-      note.textContent = "Opened in this tab. The build is unchanged.";
+      ui.note.textContent = "Opened in this tab. The build is unchanged.";
     } catch {
       if (current === revision)
-        note.textContent =
+        ui.note.textContent =
           "Couldn’t open that file. Choose a config.json downloaded from this preview. Your draft is unchanged.";
     }
   });
-  editor.querySelector("[data-reset-hello]")!.addEventListener("click", () => {
-    previous = [greeting.value, intro.value, theme.value];
-    undo.hidden = false;
-    revision++;
-    greeting.value = greeting.defaultValue;
-    intro.value = intro.defaultValue;
-    theme.selectedIndex = theme.options[1]?.defaultSelected ? 1 : 0;
-    refresh();
-    greeting.focus();
+  ui.reset.addEventListener("click", () => {
+    apply(ui.greeting.defaultValue, ui.intro.defaultValue, defaultTheme);
+    ui.greeting.focus();
   });
-  save.addEventListener("click", () => {
+  ui.save.addEventListener("click", () => {
     const config = {
-      title: greeting.value.trim(),
-      intro: intro.value,
-      theme: theme.value,
+      title: ui.greeting.value.trim(),
+      intro: ui.intro.value,
+      theme: ui.theme.value,
     };
     if (!config.title) return;
     const file = new Blob([JSON.stringify(config, null, 2) + "\n"], {
@@ -180,7 +180,7 @@
   });
   refresh();
   editor.hidden = false;
-  link.hidden = false;
+  ui.link.hidden = false;
 })();
 
 // Compare only the serving page. A draft is never sent to the Worker.
@@ -211,7 +211,7 @@
         data?.app !== "hello" ||
         typeof data.title !== "string" ||
         typeof data.commit !== "string" ||
-        (data.commit !== "development" && !/^[0-9a-f]{40}$/.test(data.commit))
+        !/^(?:development|[0-9a-f]{40})$/.test(data.commit)
       )
         throw Error();
       if (data.commit !== revision || data.title !== title) {
