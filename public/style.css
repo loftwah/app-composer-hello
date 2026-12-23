@@ -403,7 +403,7 @@ button {
 .hello-examples small {display:block;font-weight:400;font-size:13px}
 .hello-examples img {border-radius:8px;object-fit:cover}
 .hello-controls input[type=file] {font-size:14px}
-.hello-preview p {white-space:pre-line}
+.hello .lede, .hello-preview p {white-space:pre-line}
 
 
 /* Keep the action groups in place when switching to Solid. */

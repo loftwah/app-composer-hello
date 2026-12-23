@@ -135,3 +135,9 @@ test("the local launcher indexes LDraw for search and keeps its keyboard contrac
     /\(event\.ctrlKey \|\| event\.metaKey\) && !event\.altKey && event\.key\.toLowerCase\(\) === "k"/,
   );
 });
+
+test("a deployed greeting preserves the same line breaks as the preview", () => {
+  const css = readFileSync(new URL("public/style.css", root), "utf8");
+  assert.match(worker, /class="lede">\$\{esc\(config.intro\)\}/);
+  assert.match(css, /\.hello \.lede, \.hello-preview p \{white-space:pre-line\}/);
+});
