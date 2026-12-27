@@ -59,7 +59,7 @@ unchanged();
 // reporting; the timing module is not even loaded for them.
 let timed = null;
 if (isCanonicalProduction(target.repository)) {
-  const {createReleaseRun,createGitHubAdapter} = await import('./scripts/lib/release-timing.mjs');
+  const {createReleaseRun,createGitHubAdapter,COMPOSER_LIMIT_MS} = await import('./scripts/lib/release-timing.mjs');
   let github = null;
   try {
     github = createGitHubAdapter({repo:CANONICAL_REPOSITORY});
@@ -75,6 +75,8 @@ if (isCanonicalProduction(target.repository)) {
     releasePath: 'deploy.mjs',
     kind: 'worker-production',
     receiptDir: '.release/timing',
+    limitMs: COMPOSER_LIMIT_MS,
+    targetMs: COMPOSER_LIMIT_MS,
     firstEditAt: process.env.HELLO_FIRST_EDIT_AT,
     github,
   });

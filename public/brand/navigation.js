@@ -185,6 +185,27 @@
         ui.keep.disabled = ui.clear.disabled = true;
         return false;
     };
+    // A second tab can replace or clear the draft after this tab last saved it.
+    // Recheck on return from history as well as on live storage notifications.
+    const verifyDraft = () => {
+        try {
+            currentCopy();
+        }
+        catch {
+            readable = false;
+            ui.keep.disabled = ui.clear.disabled = true;
+            ui.draftNote.textContent =
+                "Browser storage is unavailable. Download the file to keep your draft.";
+        }
+    };
+    window.addEventListener("storage", (event) => {
+        if (event.key === key || event.key === null)
+            verifyDraft();
+    });
+    window.addEventListener("pageshow", (event) => {
+        if (event.persisted)
+            verifyDraft();
+    });
     ui.keep.addEventListener("click", () => {
         const draft = config();
         if (!draft.title || !readable)

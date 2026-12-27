@@ -149,6 +149,21 @@ for (const [engine, width] of [
     assert.match(await note.textContent(), /unsaved/);
     await page.reload();
     assert.equal(await greeting.inputValue(), title);
+    const other = await page.context().newPage();
+    await other.goto(origin);
+    await other.fill("[data-greeting]", "Second version");
+    await other.click("[data-keep-hello]");
+    await page.waitForFunction(() =>
+      document.querySelector("[data-draft-note]").textContent.includes("Another tab"),
+    );
+    assert(await keep.isDisabled());
+    assert(await clear.isDisabled());
+    assert(await save.isEnabled());
+    assert.equal(await greeting.inputValue(), title);
+    await other.fill("[data-greeting]", title);
+    await other.click("[data-keep-hello]");
+    await other.close();
+    await page.reload();
     await clear.click();
     assert.equal(await saved(), null);
     assert.equal(await greeting.inputValue(), title);
