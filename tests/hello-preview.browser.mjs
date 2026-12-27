@@ -11,12 +11,13 @@ for (const [engine, width] of [
 ]) {
   const browser = await engine.launch();
   try {
-    const page = await browser.newPage({
+    const context = await browser.newContext({
       viewport: { width, height: 844 },
       isMobile: width < 500,
       hasTouch: width < 500,
     });
-    await page.setExtraHTTPHeaders({ "X-Composer-Verification": "1" });
+    const page = await context.newPage();
+    await context.setExtraHTTPHeaders({ "X-Composer-Verification": "1" });
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(origin);
@@ -162,6 +163,11 @@ for (const [engine, width] of [
     assert.equal(await greeting.inputValue(), title);
     await other.fill("[data-greeting]", title);
     await other.click("[data-keep-hello]");
+    await page.waitForFunction(() =>
+      !document.querySelector("[data-keep-hello]").disabled,
+    );
+    assert.equal(await greeting.inputValue(), title);
+    assert(await clear.isEnabled());
     await other.close();
     await page.reload();
     await clear.click();

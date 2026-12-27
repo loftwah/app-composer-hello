@@ -176,9 +176,12 @@
                 ? "Browser storage is unavailable. Download the file to keep your draft."
                 : "Couldn’t open this browser’s draft. Clear it to save a new one.";
     }
+    let conflict = false;
     const currentCopy = () => {
         if (localStorage.getItem(key) === saved)
             return true;
+        if (readable)
+            conflict = true;
         ui.draftNote.textContent =
             "Another tab changed the saved draft. Download your edits before reloading.";
         readable = false;
@@ -189,7 +192,13 @@
     // Recheck on return from history as well as on live storage notifications.
     const verifyDraft = () => {
         try {
-            currentCopy();
+            if (currentCopy() && conflict) {
+                conflict = false;
+                readable = true;
+                ui.clear.disabled = false;
+                ui.draftNote.textContent = "";
+                refresh();
+            }
         }
         catch {
             readable = false;
