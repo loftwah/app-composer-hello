@@ -266,6 +266,13 @@
       if (current !== revision) return;
       apply(draft.title, draft.intro, draft.theme);
       ui.note.textContent = "Opened in this tab. The build is unchanged.";
+      if (
+        document.activeElement === ui.open ||
+        location.hash === "#open-greeting"
+      ) {
+        ui.greeting.focus();
+        ui.greeting.select();
+      }
     } catch {
       if (current === revision)
         ui.note.textContent =
@@ -291,6 +298,10 @@
   refresh();
   editor.hidden = false;
   ui.link.hidden = false;
+  if (location.hash === "#open-greeting") {
+    ui.open.focus({ preventScroll: true });
+    ui.open.scrollIntoView({ block: "center" });
+  }
 })();
 
 // Compare only the serving page. A draft is never sent to the Worker.

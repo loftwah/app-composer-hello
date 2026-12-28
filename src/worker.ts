@@ -114,7 +114,7 @@ const renderFirstSignal = (commit: string, title: string) => `
           <button type="button" data-example="daylight"><img src="/brand/small-beginning-poster.webp" alt="" width="54" height="60"><span>Field notes<small>Daylight</small></span></button>
           <button type="button" data-example="midnight"><img src="/brand/hello-art-v4-480.webp" alt="" width="54" height="60"><span>Night radio<small>Midnight</small></span></button>
         </div>
-        <label>Open a saved config.json<input type="file" data-open-hello accept=".json,application/json"></label>
+        <label>Open a saved config.json<input type="file" id="open-greeting" data-open-hello accept=".json,application/json"></label>
       </div>
       <div>
         <div class="hello-preview">
