@@ -45,7 +45,8 @@ for (const [engine, width] of [
     await greeting.fill(text);
     const check = page.locator("[data-check-build]");
     const result = page.locator("[data-build-result]");
-    await tap(".steps a");
+    await tap(".deploy-guide summary");
+    await tap('.steps a[href="#build-proof"]');
     await page.locator("#build-proof:focus").waitFor();
     const expected = page.getByRole("textbox", { name: "Expected commit" });
     const release = build.commit !== "development";
