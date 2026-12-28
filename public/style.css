@@ -483,3 +483,10 @@ main :is(button, .button):focus-visible { outline-color: var(--fg); }
 /* A narrow screen can scroll past the fixed, opt-in diagnostics launcher. */
 body:has(.performance-open) { padding-bottom: 72px; }
 body:has(.performance-open) :focus { scroll-margin-bottom: 72px; }
+
+.hello-controls .letter-count {
+  float: right;
+  padding-inline-start: 8px;
+  font: 600 13px/1.6 ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}

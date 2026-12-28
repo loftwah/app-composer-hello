@@ -92,6 +92,14 @@
     });
     const refresh = () => {
         const title = ui.greeting.value.trim();
+        for (const [selector, field] of [
+            ["[data-greeting-count]", ui.greeting],
+            ["[data-intro-count]", ui.intro],
+        ]) {
+            const count = editor.querySelector(selector);
+            if (count)
+                count.textContent = field.value.length + " / " + field.maxLength;
+        }
         ui.preview.dataset.appearance = ui.theme.value;
         ui.heading.textContent = title || "Your greeting";
         ui.body.textContent = ui.intro.value;
