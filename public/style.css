@@ -490,3 +490,11 @@ body:has(.performance-open) :focus { scroll-margin-bottom: 72px; }
   font: 600 13px/1.6 ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
 }
+
+.hello .try-link.button[hidden] { display: none; }
+.hello .try-link.button:not([hidden]) { text-decoration: none; max-width: 100%; }
+.hello .deploy-guide { grid-column: 1/-1; min-width: 0; }
+.deploy-guide summary { min-height:44px; align-content:center; cursor:pointer; font-weight:600; }
+@media (max-width:820px) {
+  .hello .try-link.button:not([hidden]) { width:100%; margin:0; }
+}
