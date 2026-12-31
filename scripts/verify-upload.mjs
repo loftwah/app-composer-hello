@@ -6,7 +6,7 @@ export function verifyUpload(target, sha, inventory) {
   const json = (path) => JSON.parse(readFileSync(path, "utf8"));
   assert.deepEqual(readdirSync(root + "/workers"), ["default"]);
   assert.deepEqual(json(root + "/config.json"), {
-    producer: { name: "wrangler", version: "4.164.0" },
+    producer: { name: "wrangler", version: "4.177.0" },
     settings: { accountId: target.account },
     buildContext: { isPreview: false, mode: "production" },
   });
@@ -29,7 +29,6 @@ export function verifyUpload(target, sha, inventory) {
       mainModule: "worker.js",
       modules: {
         "worker.js": { type: "esm" },
-        "worker.js.map": { type: "sourcemap" },
       },
     },
   });

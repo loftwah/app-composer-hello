@@ -2,7 +2,7 @@
 
 The maintained version pins live in .node-version, package.json and cloudflare/package.json. Use pnpm exec wrangler --version and pnpm --dir cloudflare exec cf --version to check the project tools. Node/pnpm run local tools; Cloudflare Workers execute the deployed application. Bun is not part of this tested command contract. Use `pnpm install --frozen-lockfile`; the existing reviewed esbuild/workerd native-build policy stays in `pnpm-workspace.yaml`.
 
-The `cloudflare` package runs cf 1.1.0 with Wrangler 4.164.0 as its bundler. Keeping it separate avoids auto-detecting Hugo from the starter configuration. The root Wrangler 4.158.0 remains pinned for Get Ready. Both paths read the same strict JSON target inventory. Run `pnpm generate-types` to check the cf bindings against the Worker.
+The `cloudflare` package runs cf 1.4.0 with Wrangler 4.177.0 as its bundler. Keeping it separate avoids auto-detecting Hugo from the starter configuration. The root Wrangler 4.177.0 remains pinned for Get Ready. Both paths read the same strict JSON target inventory. Run `pnpm generate-types` to check the cf bindings against the Worker.
 
 | Command | Verifies or does |
 | --- | --- |
