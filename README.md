@@ -1,8 +1,9 @@
 # Before the idea
-[Development commands and checked source map](ENGINEERING.md).
+[Development commands and checked source map](ENGINEERING.md) · [Guides and release history](docs/README.md)
 
+Hello is an MIT-licensed Worker starter for App Composer. Change the greeting in `config.json`. Drafts stay on this device. The app needs no database.
 
-MIT, independently deployable Hello World reference for App Composer. Configurable `config.json`; no database. Drafts stay on the device. Use `pnpm install` and `pnpm dev` locally. Deployment proves `/build.json` exact source identity, not mere HTTP 200. Disposable reference is noindex. Retaining or publishing it requires a reviewed indexing policy.
+Run `pnpm install --frozen-lockfile`, `pnpm check` and `pnpm dev`. After deployment, compare `/build.json` with the source commit. The disposable reference requests no indexing. Review its indexing policy before retaining or publishing it.
 
 ## Try a greeting
 
@@ -35,7 +36,7 @@ The release refuses absent intent, credential-bearing origins/remotes, another p
 
 The guard verifies actual GitHub main, reruns `pnpm check` (strict Worker/browser types, generated parity, scoped lint/format and tests), builds with the pinned Cloudflare CLI and checks the generated account, hostname, Worker identity, bindings and asset bytes before uploading that same build, then checks the selected origin's exact app/source/title/contract with bounded retries. Redirects and another hostname cannot satisfy verification. It no longer probes the launch operator's hostname when configured for another target. Local `pnpm test` has no network/deployment side effects. Physical devices and a real customer-owned deployment remain separate acceptance gates.
 
-![Current Hello from Loftwah. · App Composer public screen](docs/images/public-reference-20261018.png)
+![Hello from Loftwah. · App Composer public screen](docs/images/public-reference-20261018.png)
 
 Actual production public UI, captured 18 October 2026 at source `13628d0e69470a81abf3cbfffeda509605cafc7d`. [Phone capture](docs/images/public-reference-20261018-phone.png) · [Capture provenance](docs/images/capture-20261018.json).
 
@@ -70,7 +71,3 @@ The shared header keeps theme switching as a quiet current-mode sun/moon icon. P
 ## Shared Apps launcher
 
 The committed `public/brand/launcher.js` and `launcher.css` follow Composer's maintained launcher contract. The controller is generated from Composer's strictly checked `src/browser/launcher.ts`; app destinations, theme keys and gallery filters stay local. Review and copy updates with Composer's explicit `pnpm ui:assets --check|--write /absolute/this-checkout`, then run this app's checks and release independently. No runtime Composer asset dependency or automatic update is added.
-
-Family typography and launcher refinement, reviewed 18 October 2026: headings use the selected self-hosted Latin Space Grotesk variable font; CSS and preload name the same versioned local asset. The Linkarooie launcher thumbnail uses the reviewed curator crop. Superseded assets remain available. Source and byte provenance: [`public/brand/family-assets-20261018.md`](public/brand/family-assets-20261018.md).
-
-Identity/sharing refinement, 18 October 2026: the app now serves dated optical PNG icons and purpose-first share cards derived from its existing illustration. All five launcher thumbnails are dated local copies. Prior immutable assets and owner configuration are retained; provenance and exact hashes are in `public/brand/identity-sharing-20261018.json`.
