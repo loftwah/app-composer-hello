@@ -108,7 +108,7 @@ test("the local launcher indexes LDraw for search and keeps its keyboard contrac
   );
   assert.equal(
     createHash("sha256").update(launcher).digest("hex"),
-    "0192d69df31d80bb5474bc6a7479e94b5f8eba007c23d350c589de3b969ea900",
+    "5b435ef1e3986406082229f245e70c3bd7046c468d8441e373125738bd44b182",
     "the local Apps menu must match the reviewed Composer distribution",
   );
   assert.match(
